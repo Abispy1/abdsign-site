@@ -52,7 +52,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     challenge: "", // TODO: add the challenge
     whatIDid: [], // TODO: add what you did
     result: "", // TODO: add the result
-    galleryCaptions: [], // TODO: add gallery images + captions
+    galleryCaptions: ["Member home", "Calendar", "AI meals", "Leaderboard"],
   },
 
   "lee-gym": {
@@ -66,7 +66,12 @@ export const caseStudies: Record<string, CaseStudy> = {
     challenge: "", // TODO: add the challenge
     whatIDid: [], // TODO: add what you did
     result: "", // TODO: add the result
-    galleryCaptions: [], // TODO: add gallery images + captions
+    galleryCaptions: [
+      "Member home",
+      "Class calendar",
+      "QR check-in",
+      "Membership and freeze days",
+    ],
   },
 
   // Arabic text in any field is wrapped in <span lang="ar" dir="rtl"> automatically
@@ -81,7 +86,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     challenge: "", // TODO: add the challenge
     whatIDid: [], // TODO: add what you did
     result: "", // TODO: add the result
-    galleryCaptions: [], // TODO: add gallery images + captions
+    galleryCaptions: ["Home", "Points of sale", "All products"],
   },
 
   drtagy: {
@@ -94,7 +99,121 @@ export const caseStudies: Record<string, CaseStudy> = {
     challenge: "", // TODO: add the challenge
     whatIDid: [], // TODO: add what you did
     result: "", // TODO: add the result
-    galleryCaptions: [], // TODO: add gallery images + captions
+    galleryCaptions: [
+      "Homepage",
+      "Product page",
+      "Category page",
+      "Mobile homepage",
+      "Mobile product page",
+    ],
+  },
+
+  "match-day-posters": {
+    role: "Graphic Designer",
+    year: null, // TODO: add year
+    tools: [], // TODO: add tools
+    platform: "Posters",
+    overview:
+      "A series of six football match-day posters in two styles: black and white, and red.",
+    challenge: "", // TODO: add the challenge
+    whatIDid: [
+      "Designed six match-day posters with bold type, cut-out players and club crests",
+    ],
+    result: "", // TODO: add the result
+    galleryCaptions: ["The full series"],
+  },
+
+  "itqan-education": {
+    role: "Social Media Designer",
+    year: null, // TODO: add year
+    tools: [], // TODO: add tools
+    platform: "Instagram",
+    overview:
+      "Itqan Education helps Arabic-speaking students study at Turkish universities. I designed their Arabic Instagram posts for admissions campaigns, such as Medipol University.",
+    challenge: "", // TODO: add the challenge
+    whatIDid: [
+      "Designed Arabic admission campaign posts in the brand's teal style",
+    ],
+    result: "", // TODO: add the result
+    galleryCaptions: ["Instagram posts"],
+  },
+
+  tamencom: {
+    role: "Social Media Designer",
+    year: null, // TODO: add year
+    tools: [], // TODO: add tools
+    platform: "Instagram",
+    overview:
+      "Tamencom sells health insurance. I designed Arabic Instagram posts showing prices by age group, including a Ramadan offer with up to 80% off.",
+    challenge: "", // TODO: add the challenge
+    whatIDid: [
+      "Designed Arabic price-table posts for health insurance",
+      "Designed the Ramadan campaign post",
+    ],
+    result: "", // TODO: add the result
+    galleryCaptions: ["Instagram posts"],
+  },
+
+  "coffee-shop": {
+    role: "Social Media Designer",
+    year: null, // TODO: add year
+    tools: [], // TODO: add tools
+    platform: "Instagram",
+    overview:
+      "A set of Instagram posts for a coffee shop, built around coffee moments: Monday mornings, coffee time and a good start to the day.",
+    challenge: "", // TODO: add the challenge
+    whatIDid: [
+      "Designed a set of Instagram posts and how they sit together in the feed",
+    ],
+    result: "", // TODO: add the result
+    galleryCaptions: ["Instagram posts"],
+  },
+
+  "itqan-sigorta": {
+    role: "Social Media Designer",
+    year: null, // TODO: add year
+    tools: [], // TODO: add tools
+    platform: "Instagram",
+    overview:
+      "Itqan Sigorta is an insurance agency in Turkey. I designed their Turkish Instagram grid covering health, car, home, boat and travel insurance.",
+    challenge: "", // TODO: add the challenge
+    whatIDid: [
+      "Designed a 9-post Instagram grid, one post per insurance type",
+      "Designed a story ad for a 5% discount campaign",
+    ],
+    result: "", // TODO: add the result
+    galleryCaptions: ["Instagram grid and story"],
+  },
+
+  "tresor-global": {
+    role: "Senior Graphic Designer",
+    year: null, // TODO: add year
+    tools: [], // TODO: add tools
+    platform: "Instagram",
+    overview:
+      "Tresor Global sells residential projects in Istanbul. I designed Arabic and English Instagram posts for projects such as Volony Ömerli and Referans Beşiktaş.",
+    challenge: "", // TODO: add the challenge
+    whatIDid: [
+      "Designed bilingual Arabic/English posts for each residential project",
+    ],
+    result: "", // TODO: add the result
+    galleryCaptions: ["Instagram posts"],
+  },
+
+  "albayt-almomayaz": {
+    role: "Graphic Designer",
+    year: null, // TODO: add year
+    tools: [], // TODO: add tools
+    platform: "Instagram",
+    overview:
+      "Albayt Almomayaz is a real estate company in Istanbul. I designed Arabic Instagram posts for their projects and for Turkish citizenship through property investment.",
+    challenge: "", // TODO: add the challenge
+    whatIDid: [
+      "Designed Arabic posts for residential projects",
+      "Designed posts for the citizenship-by-investment offer",
+    ],
+    result: "", // TODO: add the result
+    galleryCaptions: ["Instagram posts"],
   },
 };
 

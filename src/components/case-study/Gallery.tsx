@@ -4,10 +4,40 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { caseStudyPage as t } from "@/content/site";
 
-export type GalleryImage = { src: string; caption?: string };
+export type GalleryImage = { src: string; width: number; height: number; caption?: string };
+
+type Shape = "phone" | "portrait" | "wide";
+
+// Phone screenshots, portrait posters and landscape shots each get their own row layout,
+// so every image shows uncropped at its natural shape.
+const shapeOf = ({ width, height }: GalleryImage): Shape => {
+  const ratio = width / height;
+  if (ratio < 0.6) return "phone";
+  if (ratio < 0.9) return "portrait";
+  return "wide";
+};
+
+const layout: Record<Shape, { grid: string; sizes: string }> = {
+  phone: { grid: "grid-cols-2 sm:grid-cols-4", sizes: "(min-width: 640px) 25vw, 50vw" },
+  portrait: { grid: "grid-cols-2 lg:grid-cols-3", sizes: "(min-width: 1024px) 33vw, 50vw" },
+  wide: { grid: "sm:grid-cols-2", sizes: "(min-width: 640px) 50vw, 100vw" },
+};
+
+/** Splits the images into runs of the same shape, keeping their order */
+function groupByShape(images: GalleryImage[]) {
+  const groups: { shape: Shape; items: { img: GalleryImage; index: number }[] }[] = [];
+  images.forEach((img, index) => {
+    const shape = shapeOf(img);
+    const last = groups.at(-1);
+    if (last && last.shape === shape) last.items.push({ img, index });
+    else groups.push({ shape, items: [{ img, index }] });
+  });
+  return groups;
+}
 
 /**
- * 2-column image grid. Clicking an image opens it full size in a native <dialog>:
+ * Image gallery: phone screens 4 per row, portrait images 3, landscape 2. In a landscape run
+ * with an odd count the first image spans the full width, so no row is left half empty. Clicking an image opens it full size in a native <dialog>:
  * Esc, the Close button or a click on the dark backdrop closes it; ← → move between images.
  */
 export default function Gallery({ images, title }: { images: GalleryImage[]; title: string }) {
@@ -40,31 +70,42 @@ export default function Gallery({ images, title }: { images: GalleryImage[]; tit
 
   return (
     <>
-      <ul className="grid gap-4 sm:grid-cols-2 md:gap-6">
-        {images.map((img, i) => (
-          <li key={img.src}>
-            <figure>
-              <button
-                type="button"
-                onClick={() => setIndex(i)}
-                aria-label={`${t.openImage}: ${altFor(i)}`}
-                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl border border-ink/10 bg-brand-soft focus-visible:outline-offset-4"
-              >
-                <Image
-                  src={img.src}
-                  alt=""
-                  fill
-                  sizes="(min-width: 640px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
-                />
-              </button>
-              {img.caption && (
-                <figcaption className="mt-2 text-sm text-muted">{img.caption}</figcaption>
-              )}
-            </figure>
-          </li>
-        ))}
-      </ul>
+      <div className="space-y-4 md:space-y-6">
+        {groupByShape(images).map(({ shape, items }) => {
+          const leadFullWidth = shape === "wide" && items.length % 2 === 1;
+          return (
+            <ul key={items[0].img.src} className={`grid gap-4 md:gap-6 ${layout[shape].grid}`}>
+              {items.map(({ img, index: i }, j) => {
+                const full = leadFullWidth && j === 0;
+                return (
+                <li key={img.src} className={full ? "sm:col-span-2" : undefined}>
+                  <figure>
+                    <button
+                      type="button"
+                      onClick={() => setIndex(i)}
+                      aria-label={`${t.openImage}: ${altFor(i)}`}
+                      className="group block w-full overflow-hidden rounded-2xl border border-ink/10 bg-brand-soft focus-visible:outline-offset-4"
+                    >
+                      <Image
+                        src={img.src}
+                        alt=""
+                        width={img.width}
+                        height={img.height}
+                        sizes={full ? "(min-width: 1200px) 1136px, 100vw" : layout[shape].sizes}
+                        className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
+                      />
+                    </button>
+                    {img.caption && (
+                      <figcaption className="mt-2 text-sm text-muted">{img.caption}</figcaption>
+                    )}
+                  </figure>
+                </li>
+                );
+              })}
+            </ul>
+          );
+        })}
+      </div>
 
       <dialog
         ref={dialogRef}

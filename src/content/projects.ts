@@ -20,6 +20,7 @@ export type Project = {
 };
 // Year, role, tools and live / App Store links live in src/content/case-studies.ts
 
+// Order here = folder order on the homepage
 export const topics: Topic[] = [
   {
     slug: "ui-ux-design",
@@ -32,15 +33,14 @@ export const topics: Topic[] = [
     description: "Building those interfaces in Next.js, TypeScript and Tailwind.",
   },
   {
-    slug: "branding",
-    title: "Branding",
-    hidden: true,
-    description: "Identities, logos and the systems that keep a brand consistent.",
+    slug: "e-commerce-marketing",
+    title: "E-commerce & Marketing",
+    description: "Online stores, product pages and the marketing behind them.",
   },
   {
     slug: "graphic-design",
     title: "Graphic Design",
-    description: "Print, packaging and visual communication.",
+    description: "Posters and visual communication.",
   },
   {
     slug: "social-media-design",
@@ -48,9 +48,10 @@ export const topics: Topic[] = [
     description: "Campaign visuals and content made for the feed.",
   },
   {
-    slug: "e-commerce-marketing",
-    title: "E-commerce & Marketing",
-    description: "Online stores, product pages and the marketing behind them.",
+    slug: "branding",
+    title: "Branding",
+    hidden: true,
+    description: "Identities, logos and the systems that keep a brand consistent.",
   },
 ];
 
@@ -89,6 +90,49 @@ export const projects: Project[] = [
     topics: ["frontend-development", "e-commerce-marketing", "ui-ux-design"],
     summary: "E-commerce website for DR.TAGY Cosmetics.",
     featured: true,
+  },
+  // Order matters: the first projects in a topic provide the cover previews in its homepage folder
+  {
+    slug: "match-day-posters",
+    title: "Match Day Posters",
+    topics: ["graphic-design"],
+    summary: "A series of football match-day posters.",
+  },
+  {
+    slug: "itqan-education",
+    title: "Itqan Education",
+    topics: ["social-media-design"],
+    summary: "Arabic Instagram campaign for studying at Turkish universities.",
+  },
+  {
+    slug: "tamencom",
+    title: "Tamencom",
+    topics: ["social-media-design"],
+    summary: "Arabic social media for health insurance offers.",
+  },
+  {
+    slug: "coffee-shop",
+    title: "Coffee Shop",
+    topics: ["social-media-design"],
+    summary: "Instagram content for a coffee shop.",
+  },
+  {
+    slug: "itqan-sigorta",
+    title: "Itqan Sigorta",
+    topics: ["social-media-design"],
+    summary: "Turkish Instagram grid for an insurance agency.",
+  },
+  {
+    slug: "tresor-global",
+    title: "Tresor Global",
+    topics: ["social-media-design"],
+    summary: "Bilingual social media for an Istanbul real estate developer.",
+  },
+  {
+    slug: "albayt-almomayaz",
+    title: "Albayt Almomayaz",
+    topics: ["social-media-design"],
+    summary: "Arabic social media for a real estate company in Istanbul.",
   },
 ];
 

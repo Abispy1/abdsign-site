@@ -66,8 +66,8 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
     return topic ? [{ slug: topic.slug, title: topic.title }] : [];
   });
   const next = getNextProject(slug);
-  const gallery = getGalleryImages(slug).map((src, i) => ({
-    src,
+  const gallery = getGalleryImages(slug).map((img, i) => ({
+    ...img,
     caption: cs?.galleryCaptions[i] || undefined,
   }));
 
@@ -131,7 +131,7 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
           project={project}
           sizes="(min-width: 1200px) 1136px, 100vw"
           priority
-          className="mt-10 aspect-[16/10] rounded-3xl border border-ink/10"
+          className="mt-10 aspect-[4/3] rounded-3xl border border-ink/10"
         />
 
         <div className="mt-6">
