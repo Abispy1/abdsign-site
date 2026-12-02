@@ -20,10 +20,10 @@ export default function TopBar({ showOnMobile }: { showOnMobile: boolean }) {
               key={s.label}
               className="flex flex-col items-center gap-1 px-2 text-center lg:flex-row lg:items-center lg:gap-2.5 lg:px-0 lg:text-left"
             >
-              <span className="text-[2rem] leading-none font-semibold tracking-tight text-ink lg:text-[clamp(2rem,4.2vh,2.5rem)]">
+              <span className="text-[2rem] leading-none font-semibold tracking-tight text-ink lg:text-[clamp(2rem,4.2vh,2.5rem)] fit:text-[clamp(18px,2.2vh,22px)]">
                 {s.number}
               </span>
-              <span className="max-w-[7.5rem] text-xs leading-snug text-muted sm:text-sm lg:max-w-[6.5rem]">
+              <span className="max-w-[7.5rem] text-xs leading-snug text-muted sm:text-sm lg:max-w-[6.5rem] fit:text-[13px]">
                 {s.label}
               </span>
             </li>

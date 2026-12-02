@@ -30,16 +30,18 @@ export default function ProfileSidebar({
         <Wordmark size="sm" />
       </Link>
 
-      {/* Photo area takes the spare height (desktop), so the gaps between items stay even.
-          The pill is the largest 2:3 oval that fits it. */}
-      <div className="flex shrink-0 justify-center lg:min-h-[8rem] lg:w-full lg:flex-1 lg:items-center lg:[container-type:size]">
-        <div className="relative h-64 w-44 overflow-hidden rounded-full border border-brand/20 bg-brand-soft lg:aspect-[2/3] lg:h-[min(100cqh,30rem)] lg:w-auto">
+      {/* Desktop (short screens): the photo area takes the spare height and the pill is the
+          largest 2:3 oval that fits it.
+          Desktop one-screen ("fit"): a smaller 3:4 oval, at most 260px wide and 38% of the
+          sidebar's height; justify-between spreads the leftover space evenly. */}
+      <div className="flex shrink-0 justify-center lg:min-h-[8rem] lg:w-full lg:flex-1 lg:items-center lg:[container-type:size] fit:min-h-0 fit:flex-none fit:[container-type:normal]">
+        <div className="relative h-64 w-44 overflow-hidden rounded-full border border-brand/20 bg-brand-soft lg:aspect-[2/3] lg:h-[min(100cqh,30rem)] lg:w-auto fit:aspect-[3/4] fit:h-[min(calc((100dvh-3rem)*0.38),346px)]">
           <Image
             src={hero.photo.src}
             alt={hero.photo.alt}
             fill
             priority
-            sizes="(min-width: 1024px) 320px, 176px"
+            sizes="(min-width: 1024px) 260px, 176px"
             // multiply turns the photo's white background into the brand-soft fill
             className="object-cover object-[50%_30%] mix-blend-multiply"
           />
@@ -47,7 +49,7 @@ export default function ProfileSidebar({
       </div>
 
       <div className="flex flex-col items-center gap-5 lg:gap-[clamp(0.75rem,2vh,1.25rem)]">
-        <Heading className="text-[2.5rem] leading-[1.08] font-semibold tracking-[-0.025em] text-ink lg:text-[clamp(2rem,4.6vh,2.625rem)]">
+        <Heading className="text-[2.5rem] leading-[1.08] font-semibold tracking-[-0.025em] text-ink lg:text-[clamp(2rem,4.6vh,2.625rem)] fit:text-[clamp(36px,5vh,48px)]">
           {hero.headline.map((line, i) => (
             <span key={line} className="block">
               {i === hero.highlightLine ? (

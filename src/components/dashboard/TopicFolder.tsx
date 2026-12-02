@@ -92,11 +92,11 @@ export default function TopicFolder({
             style={theme.outline ? { filter: `drop-shadow(0 0 0.75px ${theme.outline})` } : undefined}
           >
             <div
-              className="absolute top-[3%] left-0 h-[16%] w-[42%] rounded-t-[0.9rem]"
+              className="absolute top-[3%] left-0 h-[16%] w-[42%] rounded-t-[0.9rem] fit:rounded-t-[min(0.9rem,4.6cqw)]"
               style={{ background: theme.back }}
             />
             <div
-              className="absolute inset-x-0 top-[12%] bottom-0 rounded-[1.25rem] rounded-tl-none"
+              className="absolute inset-x-0 top-[12%] bottom-0 rounded-[1.25rem] rounded-tl-none fit:rounded-[min(1.25rem,6.4cqw)] fit:rounded-tl-none"
               style={{ background: theme.back }}
             />
           </div>
@@ -108,14 +108,14 @@ export default function TopicFolder({
               <motion.div
                 key={i}
                 aria-hidden="true"
-                className="absolute top-[17%] aspect-[4/3] w-[40%] rounded-[0.6rem] bg-white p-[3px] shadow-[0_6px_16px_-6px_rgb(12_18_36/0.35)]"
+                className="absolute top-[17%] aspect-[4/3] w-[40%] rounded-[0.6rem] bg-white p-[3px] shadow-[0_6px_16px_-6px_rgb(12_18_36/0.35)] fit:rounded-[min(0.6rem,3.2cqw)] fit:p-[2px] fit:shadow-[0_4px_10px_-4px_rgb(12_18_36/0.35)]"
                 style={{ left: pos.left, zIndex: i === 1 ? 2 : 1 }}
                 variants={{
                   rest: { y: "0%", rotate: pos.rotate, transition: spring },
                   hover: { y: "-22%", rotate: pos.rotate * 1.2, transition: { ...spring, delay: i * 0.03 } },
                 }}
               >
-                <div className="relative size-full overflow-hidden rounded-[0.45rem]" style={p.src ? undefined : gridBg}>
+                <div className="relative size-full overflow-hidden rounded-[0.45rem] fit:rounded-[min(0.45rem,2.4cqw)]" style={p.src ? undefined : gridBg}>
                   {p.src && <Image src={p.src} alt="" fill sizes="160px" className="object-cover" />}
                 </div>
               </motion.div>
@@ -125,7 +125,7 @@ export default function TopicFolder({
           {/* front flap */}
           <motion.div
             variants={frontVariants}
-            className="absolute inset-x-0 bottom-0 z-10 flex h-[62%] flex-col items-center justify-center gap-[0.35em] rounded-[1.25rem] px-[8%] text-center"
+            className="absolute inset-x-0 bottom-0 z-10 flex h-[62%] flex-col items-center justify-center gap-[0.35em] rounded-[1.25rem] px-[8%] text-center fit:gap-[0.2em] fit:rounded-[min(1.25rem,6.4cqw)]"
             style={{
               originY: 1,
               transformPerspective: FLAP_PERSPECTIVE,
@@ -140,12 +140,12 @@ export default function TopicFolder({
             }}
           >
             <span
-              className={`text-[clamp(0.95rem,7.2cqw,1.6rem)] leading-tight font-semibold tracking-[-0.01em] ${light ? "text-white" : "text-ink"}`}
+              className={`text-[clamp(0.95rem,7.2cqw,1.6rem)] leading-tight font-semibold fit:text-[clamp(15px,1.1vw,16px)] tracking-[-0.01em] ${light ? "text-white" : "text-ink"}`}
             >
               {title}
             </span>
             <span
-              className={`text-[clamp(0.75rem,4.4cqw,0.95rem)] font-medium ${light ? "text-white/85" : "text-ink/75"}`}
+              className={`text-[clamp(0.75rem,4.4cqw,0.95rem)] font-medium fit:text-[clamp(12px,0.9vw,13px)] ${light ? "text-white/85" : "text-ink/75"}`}
             >
               {countLabel}
             </span>

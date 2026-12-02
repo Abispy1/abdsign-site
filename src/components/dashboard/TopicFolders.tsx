@@ -24,8 +24,11 @@ const desktopCols = (n: number) => (n <= 3 ? n : Math.ceil(n / 2));
 
 /**
  * Grid of topic folders (topics with `hidden: true` are skipped).
- * On "fit" screens the grid fills the leftover height; each cell is a size container
- * and the folder takes the largest 5:4 box that fits it, so nothing overflows.
+ *
+ * Desktop one-screen ("fit"): folders are small fixed-size icons, clamp(170px, 13vw, 230px)
+ * wide. The grid sits on the intro's left edge, centered vertically in the leftover space.
+ * Column gap is ~72px, shrinking only when the column is too narrow for that.
+ * Mobile: 2 columns of full-width folders.
  */
 export default function TopicFolders() {
   const n = visibleTopics.length;
@@ -40,11 +43,11 @@ export default function TopicFolders() {
     <section
       id="topics"
       aria-label={topicsSection.title}
-      className="scroll-mt-20 pb-10 lg:scroll-mt-6 fit:min-h-0 fit:flex-1 fit:pb-0"
+      className="scroll-mt-20 pb-10 lg:scroll-mt-6 fit:flex fit:min-h-0 fit:flex-1 fit:flex-col fit:justify-center fit:px-2 fit:pb-0"
     >
       <ul
         style={gridVars}
-        className="grid grid-cols-[repeat(var(--mcols),minmax(0,1fr))] gap-x-4 gap-y-6 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-[repeat(var(--cols),minmax(0,1fr))] fit:h-full fit:grid-rows-[repeat(var(--rows),minmax(0,1fr))] fit:gap-x-5 fit:gap-y-[clamp(0.75rem,2.4vh,1.5rem)]"
+        className="grid grid-cols-[repeat(var(--mcols),minmax(0,1fr))] gap-x-4 gap-y-6 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-[repeat(var(--cols),minmax(0,1fr))] fit:[--folder-w:clamp(170px,13vw,230px)] fit:grid-cols-[repeat(var(--cols),var(--folder-w))] fit:gap-x-[min(72px,max(16px,calc((100%-var(--cols)*var(--folder-w))/max(var(--cols)-1,1))))] fit:gap-y-12"
       >
         {visibleTopics.map((topic, i) => {
           const projects = getProjectsByTopic(topic.slug);
@@ -55,18 +58,15 @@ export default function TopicFolders() {
           while (previews.length < 2) previews.push({ src: null });
 
           return (
-            <li key={topic.slug} className="fit:min-h-0 fit:[container-type:size]">
-              <Reveal
-                delay={(i % 3) * 0.06}
-                className="fit:flex fit:size-full fit:items-center fit:justify-center"
-              >
+            <li key={topic.slug}>
+              <Reveal delay={(i % 3) * 0.06}>
                 <TopicFolder
                   href={`/topics/${topic.slug}`}
                   title={topic.title}
                   countLabel={projectCount(projects.length)}
                   previews={previews}
                   theme={themes[i % themes.length]}
-                  className="w-full fit:w-[min(100cqw,calc(100cqh*1.25))]"
+                  className="w-full fit:w-(--folder-w)"
                 />
               </Reveal>
             </li>
