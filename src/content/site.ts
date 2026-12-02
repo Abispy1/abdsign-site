@@ -35,7 +35,7 @@ export const hero = {
 };
 
 export const nav = [
-  { href: "/#work", label: "Work" },
+  { href: "/#topics", label: "Work" },
   { href: "/free-kits", label: "Free Kits" },
   { href: "/contact", label: "Contact" },
 ];
@@ -100,7 +100,27 @@ export const topicPage = {
   emptyTitle: "Projects coming soon",
   emptyText:
     "I'm putting together case studies for this topic. In the meantime, have a look at my selected work.",
-  emptyCta: { label: "See selected work", href: "/#work" },
+  emptyCta: { label: "Browse other topics", href: "/#topics" },
+};
+
+export const caseStudyPage = {
+  backTo: "Back to",
+  meta: { role: "Role", year: "Year", tools: "Tools", platform: "Platform" },
+  visitWebsite: "Visit website",
+  viewAppStore: "View on App Store",
+  sections: {
+    overview: "Overview",
+    challenge: "The challenge",
+    whatIDid: "What I did",
+    result: "Result",
+    gallery: "Gallery",
+  },
+  imageLabel: "Image",
+  openImage: "Open image",
+  closeImage: "Close",
+  previousImage: "Previous image",
+  nextImage: "Next image",
+  nextProject: "Next project",
 };
 
 /** Small labels reused across components */

@@ -14,13 +14,11 @@ export type Project = {
   title: string;
   topics: Topic["slug"][];
   summary: string;
-  year?: number;
   featured?: boolean;
   /** Concept / self-initiated work, shown with a "Concept" chip */
   concept?: boolean;
-  liveUrl?: string;
-  appStoreUrl?: string;
 };
+// Year, role, tools and live / App Store links live in src/content/case-studies.ts
 
 export const topics: Topic[] = [
   {
@@ -62,7 +60,6 @@ export const projects: Project[] = [
     topics: ["ui-ux-design", "frontend-development"],
     summary:
       "Bilingual Arabic/English media platform with full RTL/LTR support, editorial interfaces and admin panels, built with Next.js, TypeScript and Tailwind.",
-    year: 2026,
     featured: true,
   },
   {
@@ -71,14 +68,12 @@ export const projects: Project[] = [
     topics: ["ui-ux-design"],
     summary: "Fitness app design, live on the App Store.",
     featured: true,
-    appStoreUrl: undefined, // TODO: add App Store URL
   },
   {
     slug: "lee-gym",
     title: "Lee Gym App",
     topics: ["ui-ux-design"],
     summary: "Fitness & wellness app design, live on the App Store.",
-    appStoreUrl: undefined, // TODO: add App Store URL
   },
   {
     slug: "drtagy",
@@ -86,7 +81,6 @@ export const projects: Project[] = [
     topics: ["frontend-development", "e-commerce-marketing"],
     summary: "E-commerce website for DR.TAGY Cosmetics.",
     featured: true,
-    liveUrl: "https://drtagy.com",
   },
   {
     slug: "pulse-tracker",
@@ -121,3 +115,9 @@ export const getProject = (slug: string) => projects.find((p) => p.slug === slug
 export const getProjectsByTopic = (slug: string) =>
   projects.filter((p) => p.topics.includes(slug));
 export const featuredProjects = projects.filter((p) => p.featured);
+
+/** The project after this one in the list (wraps around to the first) */
+export const getNextProject = (slug: string) => {
+  const i = projects.findIndex((p) => p.slug === slug);
+  return projects[(i + 1) % projects.length];
+};
