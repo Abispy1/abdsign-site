@@ -25,9 +25,10 @@ const desktopCols = (n: number) => (n <= 3 ? n : Math.ceil(n / 2));
 /**
  * Grid of topic folders (topics with `hidden: true` are skipped).
  *
- * Desktop one-screen ("fit"): folders are small fixed-size icons, clamp(170px, 13vw, 230px)
- * wide. The grid sits on the intro's left edge, centered vertically in the leftover space.
- * Column gap is ~72px, shrinking only when the column is too narrow for that.
+ * Desktop one-screen ("fit"): folders are small fixed-size icons, clamp(180px, 14vw, 250px)
+ * wide, centered vertically in the leftover space. Columns are spread with space-between:
+ * the first starts at the intro's left edge (8px, same as the intro's padding) and the last
+ * ends at the Download CV button's right edge (28px, the top bar's inner padding).
  * Mobile: 2 columns of full-width folders.
  */
 export default function TopicFolders() {
@@ -43,11 +44,11 @@ export default function TopicFolders() {
     <section
       id="topics"
       aria-label={topicsSection.title}
-      className="scroll-mt-20 pb-10 lg:scroll-mt-6 fit:flex fit:min-h-0 fit:flex-1 fit:flex-col fit:justify-center fit:px-2 fit:pb-0"
+      className="scroll-mt-20 pb-10 lg:scroll-mt-6 fit:flex fit:min-h-0 fit:flex-1 fit:flex-col fit:justify-center fit:pr-7 fit:pl-2 fit:pb-0"
     >
       <ul
         style={gridVars}
-        className="grid grid-cols-[repeat(var(--mcols),minmax(0,1fr))] gap-x-4 gap-y-6 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-[repeat(var(--cols),minmax(0,1fr))] fit:[--folder-w:clamp(170px,13vw,230px)] fit:grid-cols-[repeat(var(--cols),var(--folder-w))] fit:gap-x-[min(72px,max(16px,calc((100%-var(--cols)*var(--folder-w))/max(var(--cols)-1,1))))] fit:gap-y-12"
+        className="grid grid-cols-[repeat(var(--mcols),minmax(0,1fr))] gap-x-4 gap-y-6 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-[repeat(var(--cols),minmax(0,1fr))] fit:[--folder-w:clamp(180px,14vw,250px)] fit:grid-cols-[repeat(var(--cols),auto)] fit:justify-between fit:gap-x-4 fit:gap-y-12"
       >
         {visibleTopics.map((topic, i) => {
           const projects = getProjectsByTopic(topic.slug);
