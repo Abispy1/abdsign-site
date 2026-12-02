@@ -30,9 +30,13 @@ const layouts: Record<number, { left: string; rotate: number }[]> = {
 
 const spring = { type: "spring", stiffness: 320, damping: 24 } as const;
 
+// Small tilt plus a slight shrink: with the 1200px perspective, the flap's top edge
+// projects at most ~3% wider, and the 0.97 scale cancels that, so on hover the flap
+// never gets wider than the back panel or leaves the folder's box.
+const FLAP_PERSPECTIVE = 1200;
 const frontVariants: Variants = {
-  rest: { rotateX: 0, transition: spring },
-  hover: { rotateX: -22, transition: spring },
+  rest: { rotateX: 0, scale: 1, transition: spring },
+  hover: { rotateX: -10, scale: 0.97, transition: spring },
 };
 
 const gridBg = {
@@ -80,7 +84,6 @@ export default function TopicFolder({
           initial={false}
           animate={active ? "hover" : "rest"}
           className="@container relative aspect-[5/4]"
-          style={{ perspective: 900 }}
         >
           {/* tab + back panel (a drop-shadow outlines the combined shape for light folders) */}
           <div
@@ -109,7 +112,7 @@ export default function TopicFolder({
                 style={{ left: pos.left, zIndex: i === 1 ? 2 : 1 }}
                 variants={{
                   rest: { y: "0%", rotate: pos.rotate, transition: spring },
-                  hover: { y: "-30%", rotate: pos.rotate * 1.35, transition: { ...spring, delay: i * 0.03 } },
+                  hover: { y: "-22%", rotate: pos.rotate * 1.2, transition: { ...spring, delay: i * 0.03 } },
                 }}
               >
                 <div className="relative size-full overflow-hidden rounded-[0.45rem]" style={p.src ? undefined : gridBg}>
@@ -125,7 +128,7 @@ export default function TopicFolder({
             className="absolute inset-x-0 bottom-0 z-10 flex h-[62%] flex-col items-center justify-center gap-[0.35em] rounded-[1.25rem] px-[8%] text-center"
             style={{
               originY: 1,
-              transformPerspective: 900,
+              transformPerspective: FLAP_PERSPECTIVE,
               background: `linear-gradient(180deg, rgb(255 255 255 / ${light ? 0.14 : 0.45}) 0%, rgb(255 255 255 / 0) 38%), ${theme.front}`,
               boxShadow: [
                 `inset 0 1px 0 rgb(255 255 255 / ${light ? 0.35 : 0.8})`,

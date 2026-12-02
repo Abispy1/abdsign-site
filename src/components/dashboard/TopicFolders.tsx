@@ -1,6 +1,6 @@
 import Reveal from "@/components/Reveal";
 import TopicFolder, { type FolderPreview, type FolderTheme } from "@/components/dashboard/TopicFolder";
-import { getProjectsByTopic, topics } from "@/content/projects";
+import { getProjectsByTopic, visibleTopics } from "@/content/projects";
 import { projectCount, topicsSection } from "@/content/site";
 import { getCover } from "@/lib/covers";
 
@@ -17,19 +17,36 @@ const themes: FolderTheme[] = [
 ];
 
 /**
- * 3×2 grid of topic folders.
+ * Desktop columns for n folders: up to 3 in one row, otherwise 2 rows
+ * (6 → 3×2, 5 → 3+2, 4 → 2×2, 3 → 3×1, 2 → 2×1, 1 → 1).
+ */
+const desktopCols = (n: number) => (n <= 3 ? n : Math.ceil(n / 2));
+
+/**
+ * Grid of topic folders (topics with `hidden: true` are skipped).
  * On "fit" screens the grid fills the leftover height; each cell is a size container
  * and the folder takes the largest 5:4 box that fits it, so nothing overflows.
  */
 export default function TopicFolders() {
+  const n = visibleTopics.length;
+  const cols = desktopCols(n);
+  const gridVars = {
+    "--cols": cols,
+    "--rows": Math.ceil(n / cols),
+    "--mcols": Math.min(2, n),
+  } as React.CSSProperties;
+
   return (
     <section
       id="topics"
       aria-label={topicsSection.title}
       className="scroll-mt-20 pb-10 lg:scroll-mt-6 fit:min-h-0 fit:flex-1 fit:pb-0"
     >
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-3 fit:h-full fit:grid-rows-2 fit:gap-x-5 fit:gap-y-[clamp(0.75rem,2.4vh,1.5rem)]">
-        {topics.map((topic, i) => {
+      <ul
+        style={gridVars}
+        className="grid grid-cols-[repeat(var(--mcols),minmax(0,1fr))] gap-x-4 gap-y-6 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-[repeat(var(--cols),minmax(0,1fr))] fit:h-full fit:grid-rows-[repeat(var(--rows),minmax(0,1fr))] fit:gap-x-5 fit:gap-y-[clamp(0.75rem,2.4vh,1.5rem)]"
+      >
+        {visibleTopics.map((topic, i) => {
           const projects = getProjectsByTopic(topic.slug);
           // 2–3 preview cards: project covers first, then grid placeholders
           const previews: FolderPreview[] = projects

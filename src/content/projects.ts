@@ -5,6 +5,8 @@ export type Topic = {
   slug: string;
   title: string;
   description: string;
+  /** Hide this topic's folder on the homepage (its /topics page still exists) */
+  hidden?: boolean;
 };
 
 export type Project = {
@@ -110,6 +112,9 @@ export const projects: Project[] = [
 ];
 
 export const coverPath = (slug: string) => `/images/projects/${slug}.jpg`;
+
+/** Topics shown as folders on the homepage */
+export const visibleTopics = topics.filter((t) => !t.hidden);
 
 export const getTopic = (slug: string) => topics.find((t) => t.slug === slug);
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

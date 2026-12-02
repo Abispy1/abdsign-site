@@ -30,15 +30,20 @@ export default function ProfileSidebar({
         <Wordmark size="sm" />
       </Link>
 
-      <div className="relative h-64 w-44 shrink-0 overflow-hidden rounded-full bg-brand-soft lg:aspect-[2/3] lg:h-[clamp(8rem,32vh,22rem)] lg:w-auto">
-        <Image
-          src={hero.photo.src}
-          alt={hero.photo.alt}
-          fill
-          priority
-          sizes="(min-width: 1024px) 240px, 176px"
-          className="object-cover object-[50%_18%]"
-        />
+      {/* Photo area takes the spare height (desktop), so the gaps between items stay even.
+          The pill is the largest 2:3 oval that fits it. */}
+      <div className="flex shrink-0 justify-center lg:min-h-[8rem] lg:w-full lg:flex-1 lg:items-center lg:[container-type:size]">
+        <div className="relative h-64 w-44 overflow-hidden rounded-full border border-brand/20 bg-brand-soft lg:aspect-[2/3] lg:h-[min(100cqh,30rem)] lg:w-auto">
+          <Image
+            src={hero.photo.src}
+            alt={hero.photo.alt}
+            fill
+            priority
+            sizes="(min-width: 1024px) 320px, 176px"
+            // multiply turns the photo's white background into the brand-soft fill
+            className="object-cover object-[50%_30%] mix-blend-multiply"
+          />
+        </div>
       </div>
 
       <div className="flex flex-col items-center gap-5 lg:gap-[clamp(0.75rem,2vh,1.25rem)]">
