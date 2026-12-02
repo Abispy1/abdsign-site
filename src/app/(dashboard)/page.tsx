@@ -1,18 +1,14 @@
 import DashboardShell from "@/components/dashboard/DashboardShell";
 import Intro from "@/components/dashboard/Intro";
 import TopicFolders from "@/components/dashboard/TopicFolders";
-import ContactBand from "@/components/home/ContactBand";
-import Experience from "@/components/home/Experience";
-import SelectedWork from "@/components/home/SelectedWork";
 
+// One-screen homepage: profile sidebar, top bar, intro and the topic folders.
+// Selected work, Experience and Contact components still exist; they're just not rendered here.
 export default function Home() {
   return (
     <DashboardShell isHome>
       <Intro />
       <TopicFolders />
-      <SelectedWork contained={false} />
-      <Experience contained={false} />
-      <ContactBand contained={false} />
     </DashboardShell>
   );
 }

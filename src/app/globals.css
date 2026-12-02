@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* "fit" = desktop screens tall enough for the one-screen homepage.
+   Shorter screens fall back to normal page scrolling. */
+@custom-variant fit (@media (min-width: 1024px) and (min-height: 680px));
+
 /* ABDSIGN design tokens (light theme only) */
 @theme inline {
   --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;

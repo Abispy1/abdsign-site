@@ -11,6 +11,8 @@ export type FolderTheme = {
   front: string;
   /** "light" = white text (dark folders), "dark" = ink text (light folders) */
   text: "light" | "dark";
+  /** Optional thin outline so light folders stand out from the page background */
+  outline?: string;
 };
 
 // Where the 2 or 3 preview cards sit (left %, rotation in degrees)
@@ -51,7 +53,9 @@ export default function TopicFolder({
   countLabel,
   previews,
   theme,
+  className = "",
 }: {
+  className?: string;
   href: string;
   title: string;
   countLabel: string;
@@ -70,7 +74,7 @@ export default function TopicFolder({
         onMouseLeave={() => setActive(false)}
         onFocus={() => setActive(true)}
         onBlur={() => setActive(false)}
-        className="block rounded-[1.5rem] focus-visible:outline-offset-4"
+        className={`block rounded-[1.5rem] focus-visible:outline-offset-4 ${className}`}
       >
         <motion.div
           initial={false}
@@ -78,18 +82,21 @@ export default function TopicFolder({
           className="@container relative aspect-[5/4]"
           style={{ perspective: 900 }}
         >
-          {/* tab */}
+          {/* tab + back panel (a drop-shadow outlines the combined shape for light folders) */}
           <div
             aria-hidden="true"
-            className="absolute top-[3%] left-0 h-[16%] w-[42%] rounded-t-[0.9rem]"
-            style={{ background: theme.back }}
-          />
-          {/* back panel */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 top-[12%] bottom-0 rounded-[1.25rem] rounded-tl-none"
-            style={{ background: theme.back }}
-          />
+            className="absolute inset-0"
+            style={theme.outline ? { filter: `drop-shadow(0 0 0.75px ${theme.outline})` } : undefined}
+          >
+            <div
+              className="absolute top-[3%] left-0 h-[16%] w-[42%] rounded-t-[0.9rem]"
+              style={{ background: theme.back }}
+            />
+            <div
+              className="absolute inset-x-0 top-[12%] bottom-0 rounded-[1.25rem] rounded-tl-none"
+              style={{ background: theme.back }}
+            />
+          </div>
 
           {/* preview cards */}
           {previews.map((p, i) => {
@@ -120,7 +127,13 @@ export default function TopicFolder({
               originY: 1,
               transformPerspective: 900,
               background: `linear-gradient(180deg, rgb(255 255 255 / ${light ? 0.14 : 0.45}) 0%, rgb(255 255 255 / 0) 38%), ${theme.front}`,
-              boxShadow: `inset 0 1px 0 rgb(255 255 255 / ${light ? 0.35 : 0.8}), 0 -8px 18px -10px rgb(12 18 36 / 0.35)`,
+              boxShadow: [
+                `inset 0 1px 0 rgb(255 255 255 / ${light ? 0.35 : 0.8})`,
+                theme.outline ? `inset 0 0 0 1px ${theme.outline}` : null,
+                "0 -8px 18px -10px rgb(12 18 36 / 0.35)",
+              ]
+                .filter(Boolean)
+                .join(", "),
             }}
           >
             <span
