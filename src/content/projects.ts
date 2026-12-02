@@ -17,6 +17,9 @@ export type Project = {
   featured?: boolean;
   /** Not live yet: shows a "Launching soon" chip and never a "Visit website" button */
   launchingSoon?: boolean;
+  /** App icon (e.g. /images/projects/river-gym-icon.png). Shown only in the homepage folder
+   *  previews, as an iOS-style icon; covers are used everywhere else. */
+  icon?: string;
 };
 // Year, role, tools and live / App Store links live in src/content/case-studies.ts
 
@@ -40,6 +43,7 @@ export const topics: Topic[] = [
   {
     slug: "graphic-design",
     title: "Graphic Design",
+    hidden: true,
     description: "Posters and visual communication.",
   },
   {
@@ -71,18 +75,21 @@ export const projects: Project[] = [
     topics: ["ui-ux-design"],
     summary: "Fitness app design, live on the App Store.",
     featured: true,
+    icon: "/images/projects/river-gym-icon.png",
   },
   {
     slug: "lee-gym",
     title: "Le Fitness Center",
     topics: ["ui-ux-design"],
     summary: "Fitness & wellness app design, live on the App Store.",
+    icon: "/images/projects/lee-gym-icon.png",
   },
   {
     slug: "dora-poultry",
     title: "Dora Poultry",
     topics: ["ui-ux-design"],
     summary: "Product catalog and WhatsApp ordering app",
+    icon: "/images/projects/dora-poultry-icon.png",
   },
   {
     slug: "drtagy",
@@ -92,12 +99,6 @@ export const projects: Project[] = [
     featured: true,
   },
   // Order matters: the first projects in a topic provide the cover previews in its homepage folder
-  {
-    slug: "match-day-posters",
-    title: "Match Day Posters",
-    topics: ["graphic-design"],
-    summary: "A series of football match-day posters.",
-  },
   {
     slug: "itqan-education",
     title: "Itqan Education",

@@ -95,11 +95,16 @@ export default function TopicFolders() {
       >
         {visibleTopics.map((topic, i) => {
           const projects = getProjectsByTopic(topic.slug);
-          // 2–3 preview cards: project covers first, then grid placeholders
-          const previews: FolderPreview[] = projects
+          // One preview per project (up to 3). Projects with an app icon come first and show
+          // the icon; the rest show their cover. No empty placeholder cards.
+          const previews: FolderPreview[] = [
+            ...projects.filter((p) => p.icon),
+            ...projects.filter((p) => !p.icon),
+          ]
             .slice(0, 3)
-            .map((p) => ({ src: getCover(p.slug) }));
-          while (previews.length < 2) previews.push({ src: null });
+            .map((p) =>
+              p.icon ? { kind: "icon", src: p.icon } : { kind: "cover", src: getCover(p.slug) },
+            );
 
           return (
             <li key={topic.slug}>

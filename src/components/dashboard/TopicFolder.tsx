@@ -5,7 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
-export type FolderPreview = { src: string | null };
+/** One preview per project: its app icon (iOS-style) or its cover (null = grid placeholder) */
+export type FolderPreview = { kind: "icon" | "cover"; src: string | null };
 export type FolderTheme = {
   back: string;
   front: string;
@@ -15,18 +16,23 @@ export type FolderTheme = {
   outline?: string;
 };
 
-// Where the 2 or 3 preview cards sit (left %, rotation in degrees)
-const layouts: Record<number, { left: string; rotate: number }[]> = {
+// Where 1, 2 or 3 previews sit: horizontal center (% of the folder width) and tilt (degrees)
+const slots: Record<number, { center: number; rotate: number }[]> = {
+  1: [{ center: 50, rotate: -3 }],
   2: [
-    { left: "14%", rotate: -7 },
-    { left: "44%", rotate: 6 },
+    { center: 35, rotate: -7 },
+    { center: 65, rotate: 6 },
   ],
   3: [
-    { left: "7%", rotate: -9 },
-    { left: "30%", rotate: 2 },
-    { left: "53%", rotate: 10 },
+    { center: 27, rotate: -9 },
+    { center: 50, rotate: 2 },
+    { center: 73, rotate: 10 },
   ],
 };
+
+// Cover cards are 4:3 at 40% of the folder width; icons are square at 30%, so both are
+// the same height and peek out of the folder by the same amount.
+const WIDTH = { cover: 40, icon: 30 };
 
 const spring = { type: "spring", stiffness: 320, damping: 24 } as const;
 
@@ -67,7 +73,8 @@ export default function TopicFolder({
   theme: FolderTheme;
 }) {
   const [active, setActive] = useState(false);
-  const positions = layouts[previews.length] ?? layouts[3];
+  const shown = previews.slice(0, 3);
+  const positions = slots[shown.length] ?? [];
   const light = theme.text === "light";
 
   return (
@@ -101,21 +108,43 @@ export default function TopicFolder({
             />
           </div>
 
-          {/* preview cards */}
-          {previews.map((p, i) => {
+          {/* previews: one per project, up to 3 */}
+          {shown.map((p, i) => {
             const pos = positions[i];
+            const width = WIDTH[p.kind];
+            const motionProps = {
+              style: { left: `${pos.center - width / 2}%`, width: `${width}%`, zIndex: i === 1 ? 2 : 1 },
+              variants: {
+                rest: { y: "0%", rotate: pos.rotate, transition: spring },
+                hover: { y: "-22%", rotate: pos.rotate * 1.2, transition: { ...spring, delay: i * 0.03 } },
+              },
+            };
+
+            // iOS-style app icon: rounded square (~22% radius), soft shadow, no card border
+            if (p.kind === "icon" && p.src) {
+              return (
+                <motion.div
+                  key={i}
+                  aria-hidden="true"
+                  className="absolute top-[17%] aspect-square overflow-hidden rounded-[22%] shadow-[0_6px_14px_-4px_rgb(12_18_36/0.4)]"
+                  {...motionProps}
+                >
+                  <Image src={p.src} alt="" fill sizes="128px" className="object-cover" />
+                </motion.div>
+              );
+            }
+
             return (
               <motion.div
                 key={i}
                 aria-hidden="true"
-                className="absolute top-[17%] aspect-[4/3] w-[40%] rounded-[0.6rem] bg-white p-[3px] shadow-[0_6px_16px_-6px_rgb(12_18_36/0.35)] fit:rounded-[min(0.6rem,3.2cqw)] fit:p-[2px] fit:shadow-[0_4px_10px_-4px_rgb(12_18_36/0.35)]"
-                style={{ left: pos.left, zIndex: i === 1 ? 2 : 1 }}
-                variants={{
-                  rest: { y: "0%", rotate: pos.rotate, transition: spring },
-                  hover: { y: "-22%", rotate: pos.rotate * 1.2, transition: { ...spring, delay: i * 0.03 } },
-                }}
+                className="absolute top-[17%] aspect-[4/3] rounded-[0.6rem] bg-white p-[3px] shadow-[0_6px_16px_-6px_rgb(12_18_36/0.35)] fit:rounded-[min(0.6rem,3.2cqw)] fit:p-[2px] fit:shadow-[0_4px_10px_-4px_rgb(12_18_36/0.35)]"
+                {...motionProps}
               >
-                <div className="relative size-full overflow-hidden rounded-[0.45rem] fit:rounded-[min(0.45rem,2.4cqw)]" style={p.src ? undefined : gridBg}>
+                <div
+                  className="relative size-full overflow-hidden rounded-[0.45rem] fit:rounded-[min(0.45rem,2.4cqw)]"
+                  style={p.src ? undefined : gridBg}
+                >
                   {p.src && <Image src={p.src} alt="" fill sizes="160px" className="object-cover" />}
                 </div>
               </motion.div>

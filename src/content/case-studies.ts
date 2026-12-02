@@ -108,21 +108,6 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
   },
 
-  "match-day-posters": {
-    role: "Graphic Designer",
-    year: null, // TODO: add year
-    tools: [], // TODO: add tools
-    platform: "Posters",
-    overview:
-      "A series of six football match-day posters in two styles: black and white, and red.",
-    challenge: "", // TODO: add the challenge
-    whatIDid: [
-      "Designed six match-day posters with bold type, cut-out players and club crests",
-    ],
-    result: "", // TODO: add the result
-    galleryCaptions: ["The full series"],
-  },
-
   "itqan-education": {
     role: "Social Media Designer",
     year: null, // TODO: add year
