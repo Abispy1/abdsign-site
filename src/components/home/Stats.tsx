@@ -9,11 +9,15 @@ export default function Stats() {
       <Container>
         <ul className="grid gap-4 sm:grid-cols-3">
           {stats.map((s, i) => (
-            <li key={s.value}>
+            <li key={s.label}>
               <Reveal delay={i * 0.08} className="h-full">
                 <Card className="h-full p-6 md:p-8">
-                  <p className="text-h2 text-ink">{s.value}</p>
-                  <p className="mt-2 text-muted">{s.label}</p>
+                  <p className="text-h2 text-ink">
+                    {s.number} {s.label.split(" ")[0]}
+                  </p>
+                  <p className="mt-2 text-muted">
+                    {s.detail ?? s.label.split(" ").slice(1).join(" ")}
+                  </p>
                 </Card>
               </Reveal>
             </li>

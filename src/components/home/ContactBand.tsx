@@ -5,10 +5,16 @@ import CvButton from "@/components/CvButton";
 import Reveal from "@/components/Reveal";
 import { contact, site } from "@/content/site";
 
-export default function ContactBand() {
+/** contained=false drops the Container and uses tighter spacing (dashboard column) */
+export default function ContactBand({ contained = true }: { contained?: boolean }) {
+  const Wrap = contained ? Container : "div";
   return (
-    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-20 py-16 md:py-24">
-      <Container>
+    <section
+      id="contact"
+      aria-labelledby="contact-title"
+      className={`scroll-mt-20 ${contained ? "py-16 md:py-24" : "pt-10 md:pt-14 lg:scroll-mt-6"}`}
+    >
+      <Wrap>
         <Reveal>
           <Card className="px-6 py-12 sm:px-10 md:px-16 md:py-20">
             <h2 id="contact-title" className="max-w-[16ch] text-h1">
@@ -26,7 +32,7 @@ export default function ContactBand() {
             </div>
           </Card>
         </Reveal>
-      </Container>
+      </Wrap>
     </section>
   );
 }

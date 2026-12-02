@@ -1,5 +1,6 @@
 import Chip from "@/components/Chip";
 import { getTopic, type Project } from "@/content/projects";
+import { ui } from "@/content/site";
 
 export default function ProjectChips({
   project,
@@ -21,7 +22,7 @@ export default function ProjectChips({
       {project.concept && (
         <li>
           <Chip tone="neutral" className="border-dashed">
-            Concept
+            {ui.concept}
           </Chip>
         </li>
       )}

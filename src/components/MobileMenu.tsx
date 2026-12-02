@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import CvButton from "@/components/CvButton";
-import { navItems } from "@/components/nav";
+import { nav as navItems } from "@/content/site";
 
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);

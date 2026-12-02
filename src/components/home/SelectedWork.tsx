@@ -6,10 +6,16 @@ import SectionHeading from "@/components/SectionHeading";
 import { featuredProjects } from "@/content/projects";
 import { selectedWork } from "@/content/site";
 
-export default function SelectedWork() {
+/** contained=false drops the Container and uses tighter spacing (dashboard column) */
+export default function SelectedWork({ contained = true }: { contained?: boolean }) {
+  const Wrap = contained ? Container : "div";
   return (
-    <section id="work" aria-labelledby="work-title" className="scroll-mt-20 py-16 md:py-24">
-      <Container>
+    <section
+      id="work"
+      aria-labelledby="work-title"
+      className={`scroll-mt-20 ${contained ? "py-16 md:py-24" : "py-10 md:py-14 lg:scroll-mt-6"}`}
+    >
+      <Wrap>
         <Reveal>
           <SectionHeading eyebrow={selectedWork.eyebrow} title={selectedWork.title} id="work-title" />
         </Reveal>
@@ -36,7 +42,7 @@ export default function SelectedWork() {
             {selectedWork.viewAll.label}
           </Button>
         </div>
-      </Container>
+      </Wrap>
     </section>
   );
 }

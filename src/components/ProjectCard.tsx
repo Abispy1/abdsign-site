@@ -3,6 +3,7 @@ import Card from "@/components/Card";
 import ProjectChips from "@/components/ProjectChips";
 import ProjectCover from "@/components/ProjectCover";
 import type { Project } from "@/content/projects";
+import { ui } from "@/content/site";
 
 export default function ProjectCard({
   project,
@@ -29,7 +30,7 @@ export default function ProjectCard({
           <h3 className="text-h3 transition-colors group-hover:text-brand">{project.title}</h3>
           <p className="text-muted">{project.summary}</p>
           <span className="mt-auto inline-flex items-center gap-2 pt-2 text-[0.95rem] font-medium">
-            View case study
+            {ui.viewCaseStudy}
             <span
               aria-hidden="true"
               className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none"

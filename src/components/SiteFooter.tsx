@@ -5,13 +5,26 @@ import { site } from "@/content/site";
 const linkClass =
   "text-ink underline decoration-ink/25 underline-offset-4 transition-colors hover:text-brand hover:decoration-brand";
 
-export default function SiteFooter() {
+/**
+ * variant "bar": full-width footer for normal pages.
+ * variant "card": rounded card that sits at the bottom of the dashboard column.
+ */
+export default function SiteFooter({ variant = "bar" }: { variant?: "bar" | "card" }) {
   // Static export: the year is set at build time, so it updates on every deploy
   const year = new Date().getFullYear();
+  const card = variant === "card";
+  const Wrap = card ? "div" : Container;
+  const inset = card ? "px-6 sm:px-8 lg:px-10" : "";
 
   return (
-    <footer className="mt-8 border-t border-ink/10 bg-surface/70">
-      <Container className="grid gap-10 py-12 md:grid-cols-[1fr_auto] md:items-end">
+    <footer
+      className={
+        card
+          ? "rounded-3xl border border-ink/10 bg-surface shadow-soft"
+          : "mt-8 border-t border-ink/10 bg-surface/70"
+      }
+    >
+      <Wrap className={`grid gap-10 py-10 md:grid-cols-[1fr_auto] md:items-end ${inset}`}>
         <div className="space-y-4">
           <Wordmark size="md" />
           <p className="text-muted">{site.location}</p>
@@ -32,11 +45,11 @@ export default function SiteFooter() {
             </li>
           ))}
         </ul>
-      </Container>
+      </Wrap>
 
-      <Container className="border-t border-ink/10 py-6">
+      <Wrap className={`border-t border-ink/10 py-6 ${inset}`}>
         <p className="text-sm text-muted">© {year} ABDSIGN®</p>
-      </Container>
+      </Wrap>
     </footer>
   );
 }

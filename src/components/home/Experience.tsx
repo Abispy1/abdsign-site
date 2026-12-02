@@ -4,10 +4,16 @@ import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import { experience } from "@/content/site";
 
-export default function Experience() {
+/** contained=false drops the Container and uses tighter spacing (dashboard column) */
+export default function Experience({ contained = true }: { contained?: boolean }) {
+  const Wrap = contained ? Container : "div";
   return (
-    <section id="experience" aria-labelledby="experience-title" className="scroll-mt-20 py-16 md:py-24">
-      <Container>
+    <section
+      id="experience"
+      aria-labelledby="experience-title"
+      className={`scroll-mt-20 ${contained ? "py-16 md:py-24" : "py-10 md:py-14 lg:scroll-mt-6"}`}
+    >
+      <Wrap>
         <Reveal>
           <SectionHeading eyebrow={experience.eyebrow} title={experience.title} id="experience-title" />
         </Reveal>
@@ -28,7 +34,7 @@ export default function Experience() {
             </ol>
           </Card>
         </Reveal>
-      </Container>
+      </Wrap>
     </section>
   );
 }

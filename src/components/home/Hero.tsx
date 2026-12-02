@@ -5,6 +5,7 @@ import Container from "@/components/Container";
 import CvButton from "@/components/CvButton";
 import LocalTime from "@/components/LocalTime";
 import SelectionHighlight from "@/components/SelectionHighlight";
+import StatusPill from "@/components/StatusPill";
 import { hero, site } from "@/content/site";
 
 export default function Hero() {
@@ -13,13 +14,7 @@ export default function Hero() {
       <Container className="grid items-center gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
         <div>
           <div className="mb-8 flex flex-wrap items-center gap-3">
-            <span className="inline-flex h-9 items-center gap-2 rounded-full border border-ink/15 bg-surface px-4 text-sm font-medium text-ink">
-              <span aria-hidden="true" className="relative flex size-2">
-                <span className="absolute inline-flex size-full rounded-full bg-emerald-500 opacity-60 motion-safe:animate-ping" />
-                <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-              </span>
-              {hero.status}
-            </span>
+            <StatusPill label={hero.status} />
             <LocalTime timeZone={site.timeZone} label={hero.timeLabel} />
           </div>
 

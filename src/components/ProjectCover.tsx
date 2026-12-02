@@ -1,9 +1,8 @@
 import Image from "next/image";
-import ProjectChips from "@/components/ProjectChips";
 import type { Project } from "@/content/projects";
 import { getCover } from "@/lib/covers";
 
-/** Cover image, or a clean placeholder when the image file is missing. */
+/** Cover image, or a plain grid placeholder when the image file is missing. */
 export default function ProjectCover({
   project,
   sizes,
@@ -31,18 +30,15 @@ export default function ProjectCover({
       ) : (
         <div
           aria-hidden="true"
-          className="absolute inset-0 flex flex-col justify-end gap-4 p-6 sm:p-8"
+          className="absolute inset-0"
           style={{
             // faint blue artboard grid
             backgroundImage:
-              "linear-gradient(rgb(0 87 255 / 0.07) 1px, transparent 1px), linear-gradient(90deg, rgb(0 87 255 / 0.07) 1px, transparent 1px)",
-            backgroundSize: "40px 40px",
+              "linear-gradient(rgb(0 87 255 / 0.08) 1px, transparent 1px), linear-gradient(90deg, rgb(0 87 255 / 0.08) 1px, transparent 1px)",
+            backgroundSize: "32px 32px",
             backgroundPosition: "-1px -1px",
           }}
-        >
-          <p className="max-w-[18ch] text-h3 text-ink">{project.title}</p>
-          <ProjectChips project={project} tone="neutral" />
-        </div>
+        />
       )}
     </div>
   );

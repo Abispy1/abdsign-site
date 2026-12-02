@@ -34,11 +34,29 @@ export const hero = {
   },
 };
 
-export const stats = [
-  { value: "5 years", label: "in design" },
-  { value: "2 apps", label: "live on the App Store" },
-  { value: "3 languages", label: "Arabic, English, Turkish" },
+export const nav = [
+  { href: "/#work", label: "Work" },
+  { href: "/free-kits", label: "Free Kits" },
+  { href: "/contact", label: "Contact" },
 ];
+
+/** Shown in the dashboard top bar: big number, small label next to it */
+export const stats = [
+  { number: "5", label: "Years in design" },
+  { number: "2", label: "Apps live on the App Store" },
+  { number: "3", label: "Languages", detail: "Arabic, English, Turkish" },
+];
+
+/** Big two-tone paragraph under the top bar: `lead` in ink, `rest` in muted gray */
+export const intro = {
+  lead: "I'm a designer who codes. I design and build Arabic-first web and mobile products,",
+  rest: "from bilingual media platforms to fitness apps, for brands in Iraq and Turkey.",
+};
+
+export const profile = {
+  emailLabel: "Email",
+  homeLabel: "ABDSIGN home",
+};
 
 export const selectedWork = {
   eyebrow: "Selected work",
@@ -75,6 +93,27 @@ export const experience = {
     { period: "2018 — 2020", role: "PR Officer & Translator", company: "Iraqi Elite Association" },
   ],
 };
+
+export const topicPage = {
+  back: "Back",
+  backHref: "/#topics",
+  emptyTitle: "Projects coming soon",
+  emptyText:
+    "I'm putting together case studies for this topic. In the meantime, have a look at my selected work.",
+  emptyCta: { label: "See selected work", href: "/#work" },
+};
+
+/** Small labels reused across components */
+export const ui = {
+  viewCaseStudy: "View case study",
+  concept: "Concept",
+  comingSoon: "Coming soon",
+  project: "project",
+  projects: "projects",
+};
+
+export const projectCount = (n: number) =>
+  n === 0 ? ui.comingSoon : `${n} ${n === 1 ? ui.project : ui.projects}`;
 
 export const contact = {
   title: "Let's build something together.",

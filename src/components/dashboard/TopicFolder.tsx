@@ -1,0 +1,141 @@
+"use client";
+
+import { MotionConfig, motion, type Variants } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+
+export type FolderPreview = { src: string | null };
+export type FolderTheme = {
+  back: string;
+  front: string;
+  /** "light" = white text (dark folders), "dark" = ink text (light folders) */
+  text: "light" | "dark";
+};
+
+// Where the 2 or 3 preview cards sit (left %, rotation in degrees)
+const layouts: Record<number, { left: string; rotate: number }[]> = {
+  2: [
+    { left: "14%", rotate: -7 },
+    { left: "44%", rotate: 6 },
+  ],
+  3: [
+    { left: "7%", rotate: -9 },
+    { left: "30%", rotate: 2 },
+    { left: "53%", rotate: 10 },
+  ],
+};
+
+const spring = { type: "spring", stiffness: 320, damping: 24 } as const;
+
+const frontVariants: Variants = {
+  rest: { rotateX: 0, transition: spring },
+  hover: { rotateX: -22, transition: spring },
+};
+
+const gridBg = {
+  backgroundColor: "var(--color-brand-soft)",
+  backgroundImage:
+    "linear-gradient(rgb(0 87 255 / 0.1) 1px, transparent 1px), linear-gradient(90deg, rgb(0 87 255 / 0.1) 1px, transparent 1px)",
+  backgroundSize: "12px 12px",
+};
+
+/**
+ * macOS-style folder built in CSS: back panel with a tab, preview cards peeking out,
+ * and a front flap with the topic name. On hover/focus the flap tilts down and the
+ * cards lift. MotionConfig "user" turns the movement off for reduced-motion users.
+ */
+export default function TopicFolder({
+  href,
+  title,
+  countLabel,
+  previews,
+  theme,
+}: {
+  href: string;
+  title: string;
+  countLabel: string;
+  previews: FolderPreview[];
+  theme: FolderTheme;
+}) {
+  const [active, setActive] = useState(false);
+  const positions = layouts[previews.length] ?? layouts[3];
+  const light = theme.text === "light";
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <Link
+        href={href}
+        onMouseEnter={() => setActive(true)}
+        onMouseLeave={() => setActive(false)}
+        onFocus={() => setActive(true)}
+        onBlur={() => setActive(false)}
+        className="block rounded-[1.5rem] focus-visible:outline-offset-4"
+      >
+        <motion.div
+          initial={false}
+          animate={active ? "hover" : "rest"}
+          className="@container relative aspect-[5/4]"
+          style={{ perspective: 900 }}
+        >
+          {/* tab */}
+          <div
+            aria-hidden="true"
+            className="absolute top-[3%] left-0 h-[16%] w-[42%] rounded-t-[0.9rem]"
+            style={{ background: theme.back }}
+          />
+          {/* back panel */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-[12%] bottom-0 rounded-[1.25rem] rounded-tl-none"
+            style={{ background: theme.back }}
+          />
+
+          {/* preview cards */}
+          {previews.map((p, i) => {
+            const pos = positions[i];
+            return (
+              <motion.div
+                key={i}
+                aria-hidden="true"
+                className="absolute top-[17%] aspect-[4/3] w-[40%] rounded-[0.6rem] bg-white p-[3px] shadow-[0_6px_16px_-6px_rgb(12_18_36/0.35)]"
+                style={{ left: pos.left, zIndex: i === 1 ? 2 : 1 }}
+                variants={{
+                  rest: { y: "0%", rotate: pos.rotate, transition: spring },
+                  hover: { y: "-30%", rotate: pos.rotate * 1.35, transition: { ...spring, delay: i * 0.03 } },
+                }}
+              >
+                <div className="relative size-full overflow-hidden rounded-[0.45rem]" style={p.src ? undefined : gridBg}>
+                  {p.src && <Image src={p.src} alt="" fill sizes="160px" className="object-cover" />}
+                </div>
+              </motion.div>
+            );
+          })}
+
+          {/* front flap */}
+          <motion.div
+            variants={frontVariants}
+            className="absolute inset-x-0 bottom-0 z-10 flex h-[62%] flex-col items-center justify-center gap-[0.35em] rounded-[1.25rem] px-[8%] text-center"
+            style={{
+              originY: 1,
+              transformPerspective: 900,
+              background: `linear-gradient(180deg, rgb(255 255 255 / ${light ? 0.14 : 0.45}) 0%, rgb(255 255 255 / 0) 38%), ${theme.front}`,
+              boxShadow: `inset 0 1px 0 rgb(255 255 255 / ${light ? 0.35 : 0.8}), 0 -8px 18px -10px rgb(12 18 36 / 0.35)`,
+            }}
+          >
+            <span
+              className={`text-[clamp(0.95rem,7.2cqw,1.6rem)] leading-tight font-semibold tracking-[-0.01em] ${light ? "text-white" : "text-ink"}`}
+            >
+              {title}
+            </span>
+            <span
+              className={`text-[clamp(0.75rem,4.4cqw,0.95rem)] font-medium ${light ? "text-white/85" : "text-ink/75"}`}
+            >
+              {countLabel}
+            </span>
+          </motion.div>
+        </motion.div>
+      </Link>
+    </MotionConfig>
+  );
+}
