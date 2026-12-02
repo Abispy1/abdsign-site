@@ -6,19 +6,19 @@ import Card from "@/components/Card";
 import DashboardShell from "@/components/dashboard/DashboardShell";
 import ProjectCard from "@/components/ProjectCard";
 import Reveal from "@/components/Reveal";
-import { getProjectsByTopic, getTopic, topics } from "@/content/projects";
+import { getProjectsByTopic, getTopic, topicPages } from "@/content/projects";
 import { projectCount, seo, topicPage } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 // One static page per topic at build time
 export function generateStaticParams() {
-  return topics.map((t) => ({ slug: t.slug }));
+  return topicPages.map((t) => ({ slug: t.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/topics/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const topic = getTopic(slug);
-  if (!topic) return {};
+  if (!topic || topic.href) return {};
   return pageMetadata({
     title: topic.title,
     description: seo.topic(topic.title, topic.description),
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/topics/[slug]">):
 export default async function TopicPage({ params }: PageProps<"/topics/[slug]">) {
   const { slug } = await params;
   const topic = getTopic(slug);
-  if (!topic) notFound();
+  if (!topic || topic.href) notFound();
 
   const related = getProjectsByTopic(slug);
 

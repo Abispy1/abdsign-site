@@ -108,6 +108,35 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
   },
 
+  "drtagy-instagram": {
+    role: "Head of E-commerce & Marketing",
+    year: 2026,
+    tools: [], // TODO: add tools
+    platform: "Instagram (Turkish)",
+    overview:
+      "A month of Instagram carousels and stories for DR.TAGY's Eyeluxe lash and brow serum, built around real customer results, reviews and product education.",
+    challenge: "", // TODO: add the challenge
+    whatIDid: [
+      "Created the carousels and stories in DR.TAGY's green and gold",
+      "Turned customer reviews and before/after photos into posts",
+      "Planned the educational series: how to use it, what to check before buying, the most asked questions",
+    ],
+    result: "", // TODO: add the result
+    galleryCaptions: [
+      "Before you buy, turn the box",
+      "The power of peptides",
+      "From sketch to product",
+      "Before and after",
+      "10-day Eyeluxe diary",
+      "Send it to a friend",
+      "5 habits that damage lashes",
+      "5 most asked questions",
+      "Real reviews",
+      "Story: read this first",
+      "Story: before and after",
+    ],
+  },
+
   "itqan-education": {
     role: "Social Media Designer",
     year: null, // TODO: add year

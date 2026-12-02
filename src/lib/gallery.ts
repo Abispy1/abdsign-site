@@ -1,12 +1,21 @@
-import { existsSync, openSync, readSync, closeSync, readdirSync } from "node:fs";
+import { closeSync, existsSync, openSync, readFileSync, readSync, readdirSync } from "node:fs";
 import path from "node:path";
 
-const IMAGE = /^(\d+)\.(jpe?g|png|webp)$/i;
+// Gallery files: 01.jpg, 02.png, 03.mp4 … (images: jpg/jpeg/png/webp, video: mp4).
+// A video's poster is NN-poster.jpg (or .png/.webp) next to it; posters aren't gallery items.
+const MEDIA = /^(\d+)\.(jpe?g|png|webp|mp4)$/i;
 
-export type GalleryFile = { src: string; width: number; height: number };
+export type GalleryFile = {
+  type: "image" | "video";
+  src: string;
+  width: number;
+  height: number;
+  /** Video poster */
+  poster?: string;
+};
 
 /** Reads an image's pixel size from its file header (JPEG, PNG, WebP). No packages needed. */
-function imageSize(file: string): { width: number; height: number } | null {
+export function imageSize(file: string): { width: number; height: number } | null {
   const fd = openSync(file, "r");
   const buf = Buffer.alloc(256 * 1024);
   const n = readSync(fd, buf, 0, buf.length, 0);
@@ -45,20 +54,47 @@ function imageSize(file: string): { width: number; height: number } | null {
   return null;
 }
 
+/** Reads an MP4's display size from the first video track header ('tkhd' box). */
+function videoSize(file: string): { width: number; height: number } | null {
+  const b = readFileSync(file);
+  let from = 0;
+  for (;;) {
+    const at = b.indexOf("tkhd", from, "ascii");
+    if (at < 4) return null;
+    const version = b[at + 4];
+    const off = at + (version === 1 ? 92 : 80); // width/height are 16.16 fixed-point
+    if (off + 8 <= b.length) {
+      const width = b.readUInt32BE(off) >>> 16;
+      const height = b.readUInt32BE(off + 4) >>> 16;
+      if (width > 0 && height > 0) return { width, height }; // audio tracks are 0×0
+    }
+    from = at + 4;
+  }
+}
+
 /**
- * Server-only: lists gallery images in public/images/projects/[slug]/ at build time,
- * named 01.jpg, 02.jpg, … and sorted by number, with their pixel sizes.
- * Missing or empty folder = no images.
+ * Server-only: lists gallery media in public/images/projects/[slug]/ at build time,
+ * sorted by number, with pixel sizes. Missing or empty folder = no gallery.
  */
 export function getGalleryImages(slug: string): GalleryFile[] {
   const dir = path.join(process.cwd(), "public", "images", "projects", slug);
   if (!existsSync(dir)) return [];
+  const files = readdirSync(dir);
+  const url = (f: string) => `/images/projects/${slug}/${f}`;
 
-  return readdirSync(dir)
-    .filter((f) => IMAGE.test(f))
-    .sort((a, b) => Number(a.match(IMAGE)![1]) - Number(b.match(IMAGE)![1]))
-    .flatMap((f) => {
-      const size = imageSize(path.join(dir, f));
-      return size ? [{ src: `/images/projects/${slug}/${f}`, ...size }] : [];
+  return files
+    .filter((f) => MEDIA.test(f))
+    .sort((a, b) => Number(a.match(MEDIA)![1]) - Number(b.match(MEDIA)![1]))
+    .flatMap((f): GalleryFile[] => {
+      const [, num, ext] = f.match(MEDIA)!;
+      if (ext.toLowerCase() !== "mp4") {
+        const size = imageSize(path.join(dir, f));
+        return size ? [{ type: "image", src: url(f), ...size }] : [];
+      }
+      const poster = files.find((p) => new RegExp(`^${num}-poster\\.(jpe?g|png|webp)$`, "i").test(p));
+      const size =
+        (poster && imageSize(path.join(dir, poster))) ||
+        videoSize(path.join(dir, f)) || { width: 1920, height: 1080 };
+      return [{ type: "video", src: url(f), ...size, ...(poster ? { poster: url(poster) } : {}) }];
     });
 }

@@ -2,14 +2,22 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import Lightbox, { type LightboxItem } from "@/components/Lightbox";
 import { caseStudyPage as t } from "@/content/site";
 
-export type GalleryImage = { src: string; width: number; height: number; caption?: string };
+export type GalleryImage = {
+  type: "image" | "video";
+  src: string;
+  width: number;
+  height: number;
+  poster?: string;
+  caption?: string;
+};
 
 type Shape = "phone" | "portrait" | "wide";
 
 // Phone screenshots, portrait posters and landscape shots each get their own row layout,
-// so every image shows uncropped at its natural shape.
+// so every item shows uncropped at its natural shape.
 const shapeOf = ({ width, height }: GalleryImage): Shape => {
   const ratio = width / height;
   if (ratio < 0.6) return "phone";
@@ -23,7 +31,7 @@ const layout: Record<Shape, { grid: string; sizes: string }> = {
   wide: { grid: "sm:grid-cols-2", sizes: "(min-width: 640px) 50vw, 100vw" },
 };
 
-/** Splits the images into runs of the same shape, keeping their order */
+/** Splits the items into runs of the same shape, keeping their order */
 function groupByShape(images: GalleryImage[]) {
   const groups: { shape: Shape; items: { img: GalleryImage; index: number }[] }[] = [];
   images.forEach((img, index) => {
@@ -36,37 +44,70 @@ function groupByShape(images: GalleryImage[]) {
 }
 
 /**
- * Image gallery: phone screens 4 per row, portrait images 3, landscape 2. In a landscape run
- * with an odd count the first image spans the full width, so no row is left half empty. Clicking an image opens it full size in a native <dialog>:
- * Esc, the Close button or a click on the dark backdrop closes it; ← → move between images.
+ * Grid video: muted, looped and inline, playing only while on screen.
+ * With prefers-reduced-motion it doesn't autoplay (the poster shows instead).
+ */
+function GridVideo({ item }: { item: GalleryImage }) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !reduced.matches) video.play().catch(() => {});
+        else video.pause();
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <>
+      <video
+        ref={ref}
+        src={item.src}
+        poster={item.poster}
+        width={item.width}
+        height={item.height}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        className="h-auto w-full"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute bottom-3 left-3 inline-flex size-8 items-center justify-center rounded-full bg-navy/70 text-white backdrop-blur-sm"
+      >
+        <svg viewBox="0 0 16 16" className="ml-0.5 size-3.5" fill="currentColor">
+          <path d="M4 2.5v11l9-5.5-9-5.5Z" />
+        </svg>
+      </span>
+    </>
+  );
+}
+
+/**
+ * Gallery: phone screens 4 per row, portrait images 3, landscape 2. In a landscape run with an
+ * odd count the first item spans the full width, so no row is left half empty. Videos play
+ * muted in the grid; clicking any item opens it full size (videos with sound and controls).
  */
 export default function Gallery({ images, title }: { images: GalleryImage[]; title: string }) {
   const [index, setIndex] = useState<number | null>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const open = index !== null;
-
-  // Show/hide the dialog and lock page scroll while it's open.
-  // Focus starts on Close; the browser returns focus to the thumbnail when it closes.
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (open && !dialog.open) {
-      dialog.showModal();
-      closeRef.current?.focus();
-    }
-    if (!open && dialog.open) dialog.close();
-    document.documentElement.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.documentElement.style.overflow = "";
-    };
-  }, [open]);
 
   const altFor = (i: number) =>
     images[i].caption || `${title} — ${t.imageLabel.toLowerCase()} ${i + 1}`;
-  const step = (dir: 1 | -1) =>
-    setIndex((i) => (i === null ? i : (i + dir + images.length) % images.length));
-  const close = () => setIndex(null);
+  const lightboxItems: LightboxItem[] = images.map((img, i) => ({
+    type: img.type,
+    src: img.src,
+    poster: img.poster,
+    alt: altFor(i),
+    caption: img.caption,
+  }));
 
   return (
     <>
@@ -78,28 +119,32 @@ export default function Gallery({ images, title }: { images: GalleryImage[]; tit
               {items.map(({ img, index: i }, j) => {
                 const full = leadFullWidth && j === 0;
                 return (
-                <li key={img.src} className={full ? "sm:col-span-2" : undefined}>
-                  <figure>
-                    <button
-                      type="button"
-                      onClick={() => setIndex(i)}
-                      aria-label={`${t.openImage}: ${altFor(i)}`}
-                      className="group block w-full overflow-hidden rounded-2xl border border-ink/10 bg-brand-soft focus-visible:outline-offset-4"
-                    >
-                      <Image
-                        src={img.src}
-                        alt=""
-                        width={img.width}
-                        height={img.height}
-                        sizes={full ? "(min-width: 1200px) 1136px, 100vw" : layout[shape].sizes}
-                        className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
-                      />
-                    </button>
-                    {img.caption && (
-                      <figcaption className="mt-2 text-sm text-muted">{img.caption}</figcaption>
-                    )}
-                  </figure>
-                </li>
+                  <li key={img.src} className={full ? "sm:col-span-2" : undefined}>
+                    <figure>
+                      <button
+                        type="button"
+                        onClick={() => setIndex(i)}
+                        aria-label={`${t.openImage}: ${altFor(i)}`}
+                        className="group relative block w-full overflow-hidden rounded-2xl border border-ink/10 bg-brand-soft focus-visible:outline-offset-4"
+                      >
+                        {img.type === "video" ? (
+                          <GridVideo item={img} />
+                        ) : (
+                          <Image
+                            src={img.src}
+                            alt=""
+                            width={img.width}
+                            height={img.height}
+                            sizes={full ? "(min-width: 1200px) 1136px, 100vw" : layout[shape].sizes}
+                            className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
+                          />
+                        )}
+                      </button>
+                      {img.caption && (
+                        <figcaption className="mt-2 text-sm text-muted">{img.caption}</figcaption>
+                      )}
+                    </figure>
+                  </li>
                 );
               })}
             </ul>
@@ -107,73 +152,7 @@ export default function Gallery({ images, title }: { images: GalleryImage[]; tit
         })}
       </div>
 
-      <dialog
-        ref={dialogRef}
-        aria-label={open ? altFor(index) : title}
-        onClose={close}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowRight") step(1);
-          if (e.key === "ArrowLeft") step(-1);
-        }}
-        className="m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 backdrop:bg-navy/90"
-      >
-        {open && (
-          // Clicking the empty area around the image closes the lightbox
-          <div
-            className="flex h-full flex-col items-center justify-center gap-4 p-4 sm:p-10"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) close();
-            }}
-          >
-            <div className="relative min-h-0 w-full max-w-6xl flex-1">
-              <Image
-                src={images[index].src}
-                alt={altFor(index)}
-                fill
-                sizes="100vw"
-                className="object-contain"
-              />
-            </div>
-            {images[index].caption && (
-              <p className="max-w-2xl text-center text-sm text-white/85">
-                {images[index].caption}
-              </p>
-            )}
-
-            <div className="flex shrink-0 items-center gap-3">
-              {images.length > 1 && (
-                <button
-                  type="button"
-                  onClick={() => step(-1)}
-                  aria-label={t.previousImage}
-                  className="inline-flex size-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
-                >
-                  <span aria-hidden="true">←</span>
-                </button>
-              )}
-              <button
-                ref={closeRef}
-                type="button"
-                onClick={close}
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-medium text-navy transition-colors hover:bg-brand-soft"
-              >
-                {t.closeImage}
-                <span aria-hidden="true">✕</span>
-              </button>
-              {images.length > 1 && (
-                <button
-                  type="button"
-                  onClick={() => step(1)}
-                  aria-label={t.nextImage}
-                  className="inline-flex size-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
-                >
-                  <span aria-hidden="true">→</span>
-                </button>
-              )}
-            </div>
-          </div>
-        )}
-      </dialog>
+      <Lightbox items={lightboxItems} index={index} onChange={setIndex} label={title} />
     </>
   );
 }

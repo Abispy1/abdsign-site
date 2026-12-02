@@ -5,8 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
-/** One preview per project: its app icon (iOS-style) or its cover (null = grid placeholder) */
-export type FolderPreview = { kind: "icon" | "cover"; src: string | null };
+/**
+ * One folder preview: an app icon (iOS-style), a tool logo on a white tile (same shape as
+ * an icon), or a 4:3 cover card (src null = grid placeholder).
+ */
+export type FolderPreview = { kind: "icon" | "tile" | "cover"; src: string | null };
 export type FolderTheme = {
   back: string;
   front: string;
@@ -30,9 +33,9 @@ const slots: Record<number, { center: number; rotate: number }[]> = {
   ],
 };
 
-// Cover cards are 4:3 at 40% of the folder width; icons are square at 30%, so both are
-// the same height and peek out of the folder by the same amount.
-const WIDTH = { cover: 40, icon: 30 };
+// Cover cards are 4:3 at 40% of the folder width; icons and tiles are square at 30%, so all
+// are the same height and peek out of the folder by the same amount.
+const WIDTH = { cover: 40, icon: 30, tile: 30 };
 
 const spring = { type: "spring", stiffness: 320, damping: 24 } as const;
 
@@ -119,6 +122,24 @@ export default function TopicFolder({
                 hover: { y: "-22%", rotate: pos.rotate * 1.2, transition: { ...spring, delay: i * 0.03 } },
               },
             };
+
+            // Tool logo, centered on a white rounded-square tile (same shape as an app icon)
+            if (p.kind === "tile" && p.src) {
+              return (
+                <motion.div
+                  key={i}
+                  aria-hidden="true"
+                  className="absolute top-[17%] aspect-square overflow-hidden rounded-[22%] bg-white shadow-[0_6px_14px_-4px_rgb(12_18_36/0.4)] ring-1 ring-ink/5"
+                  {...motionProps}
+                >
+                  <div className="relative size-full p-[18%]">
+                    <div className="relative size-full">
+                      <Image src={p.src} alt="" fill sizes="96px" className="object-contain" />
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            }
 
             // iOS-style app icon: rounded square (~22% radius), soft shadow, no card border
             if (p.kind === "icon" && p.src) {

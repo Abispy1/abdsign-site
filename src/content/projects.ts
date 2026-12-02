@@ -1,12 +1,28 @@
 // Projects and topics. Cover images live in public/images/projects/[slug].jpg.
 // If a cover file is missing, the site shows a placeholder card instead.
 
+import { certifications } from "@/content/certifications";
+
+/**
+ * One image in a homepage folder preview:
+ * - "icon": a full-bleed app icon, shown as an iOS-style rounded square
+ * - "tile": a tool logo, centered on a white rounded-square tile (same shape as icons)
+ * - "card": a photo/screenshot, shown as a 4:3 card
+ */
+export type PreviewItem = { src: string; kind: "icon" | "tile" | "card" };
+
 export type Topic = {
   slug: string;
   title: string;
   description: string;
   /** Hide this topic's folder on the homepage (its /topics page still exists) */
   hidden?: boolean;
+  /** Custom folder preview (up to 3). Without it the folder previews the topic's projects. */
+  preview?: PreviewItem[];
+  /** Folder links here instead of /topics/[slug] (and no /topics page is generated) */
+  href?: string;
+  /** Label under the folder name, instead of the project count */
+  countLabel?: string;
 };
 
 export type Project = {
@@ -39,17 +55,43 @@ export const topics: Topic[] = [
     slug: "e-commerce-marketing",
     title: "E-commerce & Marketing",
     description: "Online stores, product pages and the marketing behind them.",
+    preview: [
+      { src: "/images/tools/shopify.svg", kind: "tile" },
+      { src: "/images/tools/meta.svg", kind: "tile" },
+      { src: "/images/projects/drtagy-icon.png", kind: "icon" },
+    ],
   },
   {
     slug: "graphic-design",
     title: "Graphic Design",
-    hidden: true,
-    description: "Posters and visual communication.",
+    description: "Instagram posts and campaign visuals.",
+    preview: [
+      { src: "/images/projects/drtagy-instagram/01.jpg", kind: "card" },
+      { src: "/images/projects/drtagy-instagram/02.jpg", kind: "card" },
+      { src: "/images/projects/drtagy-instagram/03.jpg", kind: "card" },
+    ],
   },
   {
     slug: "social-media-design",
     title: "Social Media Design",
     description: "Campaign visuals and content made for the feed.",
+    preview: [
+      { src: "/images/tools/photoshop.svg", kind: "tile" },
+      { src: "/images/tools/illustrator.svg", kind: "tile" },
+      { src: "/images/tools/figma.svg", kind: "tile" },
+    ],
+  },
+  {
+    slug: "certifications",
+    title: "Certifications",
+    description: "Verified certifications from HackerRank.",
+    href: "/certifications",
+    countLabel: `${certifications.length} ${certifications.length === 1 ? "certificate" : "certificates"}`,
+    preview: [
+      { src: "/images/certificates/software-engineer.jpg", kind: "card" },
+      { src: "/images/certificates/frontend-developer-react.jpg", kind: "card" },
+      { src: "/images/certificates/javascript-intermediate.jpg", kind: "card" },
+    ],
   },
   {
     slug: "branding",
@@ -68,6 +110,7 @@ export const projects: Project[] = [
       "Bilingual Arabic/English media platform with full RTL/LTR support, editorial interfaces and admin panels, built with Next.js, TypeScript and Tailwind.",
     featured: true,
     launchingSoon: true,
+    icon: "/images/projects/al-iraqiya-icon.png",
   },
   {
     slug: "river-gym",
@@ -97,6 +140,13 @@ export const projects: Project[] = [
     topics: ["frontend-development", "e-commerce-marketing", "ui-ux-design"],
     summary: "E-commerce website for DR.TAGY Cosmetics.",
     featured: true,
+    icon: "/images/projects/drtagy-icon.png",
+  },
+  {
+    slug: "drtagy-instagram",
+    title: "DR.TAGY — Instagram Posts",
+    topics: ["graphic-design"],
+    summary: "Instagram carousels and stories for DR.TAGY's Eyeluxe lash serum.",
   },
   // Order matters: the first projects in a topic provide the cover previews in its homepage folder
   {
@@ -146,12 +196,16 @@ export const getProjectsByTopic = (slug: string) =>
 export const featuredProjects = projects.filter((p) => p.featured);
 
 /**
- * Topics shown as folders on the homepage: not `hidden`, and with at least one project.
- * Empty topics (e.g. Graphic Design) appear on their own once a project uses them.
+ * Topics shown as folders on the homepage: not `hidden`, and with something to show —
+ * at least one project, or their own page (`href`, e.g. Certifications).
+ * Empty topics appear on their own once a project uses them.
  */
 export const visibleTopics = topics.filter(
-  (t) => !t.hidden && getProjectsByTopic(t.slug).length > 0,
+  (t) => !t.hidden && (t.href || getProjectsByTopic(t.slug).length > 0),
 );
+
+/** Topics that get a /topics/[slug] page (folders with their own href don't) */
+export const topicPages = topics.filter((t) => !t.href);
 
 /** The project after this one in the list (wraps around to the first) */
 export const getNextProject = (slug: string) => {

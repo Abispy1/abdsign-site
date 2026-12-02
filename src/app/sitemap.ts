@@ -11,7 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     "/contact",
     "/free-kits",
-    ...visibleTopics.map((t) => `/topics/${t.slug}`),
+    "/certifications",
+    ...visibleTopics.filter((t) => !t.href).map((t) => `/topics/${t.slug}`),
     ...projects.map((p) => `/work/${p.slug}`),
   ];
   return paths.map((path) => ({ url: new URL(path, site.url).toString() }));

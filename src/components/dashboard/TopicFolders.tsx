@@ -95,24 +95,27 @@ export default function TopicFolders() {
       >
         {visibleTopics.map((topic, i) => {
           const projects = getProjectsByTopic(topic.slug);
-          // One preview per project (up to 3). Projects with an app icon come first and show
-          // the icon; the rest show their cover. No empty placeholder cards.
-          const previews: FolderPreview[] = [
-            ...projects.filter((p) => p.icon),
-            ...projects.filter((p) => !p.icon),
-          ]
-            .slice(0, 3)
-            .map((p) =>
-              p.icon ? { kind: "icon", src: p.icon } : { kind: "cover", src: getCover(p.slug) },
-            );
+          // A topic's own `preview` list wins. Otherwise: one preview per project (up to 3),
+          // projects with an app icon first (shown as the icon), the rest as their cover.
+          // No empty placeholder cards.
+          const previews: FolderPreview[] = topic.preview
+            ? topic.preview.slice(0, 3).map((item) => ({
+                kind: item.kind === "card" ? "cover" : item.kind,
+                src: item.src,
+              }))
+            : [...projects.filter((p) => p.icon), ...projects.filter((p) => !p.icon)]
+                .slice(0, 3)
+                .map((p) =>
+                  p.icon ? { kind: "icon", src: p.icon } : { kind: "cover", src: getCover(p.slug) },
+                );
 
           return (
             <li key={topic.slug}>
               <Reveal delay={(i % 3) * 0.06}>
                 <TopicFolder
-                  href={`/topics/${topic.slug}`}
+                  href={topic.href ?? `/topics/${topic.slug}`}
                   title={topic.title}
-                  countLabel={projectCount(projects.length)}
+                  countLabel={topic.countLabel ?? projectCount(projects.length)}
                   previews={previews}
                   theme={themes[i % themes.length]}
                   className="w-full"

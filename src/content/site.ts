@@ -148,6 +148,8 @@ export const seo = {
   topic: (title: string, description: string) =>
     `${title} work by Abdullah Al-Azzawi. ${description}`,
   styleguide: "Internal styleguide for the ABDSIGN® design system.",
+  certifications:
+    "Abdullah Al-Azzawi's verified HackerRank certifications: Software Engineer, Frontend Developer (React), JavaScript, Problem Solving, CSS, Java and C#.",
   notFound: "This page doesn't exist.",
 };
 
@@ -177,6 +179,15 @@ export const freeKitsPage = {
   downloadCta: "Download free",
   emptyTitle: "New kits coming soon",
   emptyText: "I'm preparing the first kits. Check back soon.",
+};
+
+export const certificationsPage = {
+  title: "Certifications",
+  heading: "Certifications",
+  intro: "Verified certifications from HackerRank.",
+  verify: "Verify on HackerRank",
+  openImage: "Open certificate",
+  imageAlt: (title: string) => `${title} certificate from HackerRank`,
 };
 
 export const notFoundPage = {

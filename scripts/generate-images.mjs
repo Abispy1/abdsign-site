@@ -3,12 +3,15 @@
 //   src/app/icon.png       512×512  white "A" on a #0057FF rounded square
 //   src/app/apple-icon.png 180×180  same "A", full-bleed square (iOS rounds the corners itself)
 //   src/app/favicon.ico    16 / 32 / 48 px
+//   public/images/projects/drtagy-icon.png     512×512 gold deer on DR.TAGY green (homepage folders)
+//   public/images/projects/al-iraqiya-icon.png 512×512 white IMN emblem on navy   (homepage folders)
+//   (logo sources live in assets-src/brand/)
 //
 // Rendering uses next/og (bundled with Next.js, no extra install) with Jost from Google Fonts.
 // If the font can't be downloaded (offline build) the existing files are kept.
 
 import { existsSync } from "node:fs";
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 
@@ -21,6 +24,8 @@ const OUT = {
   icon: path.join(root, "src/app/icon.png"),
   apple: path.join(root, "src/app/apple-icon.png"),
   favicon: path.join(root, "src/app/favicon.ico"),
+  drtagyIcon: path.join(root, "public/images/projects/drtagy-icon.png"),
+  iraqiyaIcon: path.join(root, "public/images/projects/al-iraqiya-icon.png"),
 };
 
 const BRAND = "#0057FF";
@@ -174,6 +179,34 @@ function toIco(pngs) {
   return Buffer.concat([header, ...entries, ...pngs.map((p) => p.data)]);
 }
 
+// --- brand app icons (square, full-bleed: the site rounds the corners) ------------------
+// The logo's bounding box (in source pixels) is scaled to `heightPct` of the icon and centered.
+async function logoIcon({ bg, file, box, heightPct = 0.6, size = 512 }) {
+  const data = await readFile(path.join(root, file));
+  const src = `data:image/png;base64,${data.toString("base64")}`;
+  const { imgW, imgH, x0, y0, x1, y1 } = box;
+  const scale = (size * heightPct) / (y1 - y0);
+  const cx = ((x0 + x1) / 2) * scale;
+  const cy = ((y0 + y1) / 2) * scale;
+  return render(
+    h(
+      "div",
+      { position: "relative", width: "100%", height: "100%", background: bg },
+      {
+        type: "img",
+        props: {
+          src,
+          width: Math.round(imgW * scale),
+          height: Math.round(imgH * scale),
+          style: { position: "absolute", left: Math.round(size / 2 - cx), top: Math.round(size / 2 - cy) },
+        },
+      },
+    ),
+    size,
+    size,
+  );
+}
+
 // --- write ----------------------------------------------------------------------------
 const faviconPngs = await Promise.all(
   [16, 32, 48].map(async (size) => ({ size, data: await render(letterA(size, true), size, size) })),
@@ -184,6 +217,18 @@ await Promise.all([
   render(letterA(512, true), 512, 512).then((b) => writeFile(OUT.icon, b)),
   render(letterA(180, false), 180, 180).then((b) => writeFile(OUT.apple, b)),
   writeFile(OUT.favicon, toIco(faviconPngs)),
+  // DR.TAGY favicon deer (transparent PNG, deer at x 544–1044, y 36–896)
+  logoIcon({
+    bg: "#257349",
+    file: "assets-src/brand/drtagy-favicon.png",
+    box: { imgW: 1536, imgH: 1024, x0: 544, y0: 36, x1: 1044, y1: 896 },
+  }).then((b) => writeFile(OUT.drtagyIcon, b)),
+  // IMN / Al Iraqiya emblem (white, transparent PNG, fills 0–298 × 0–484)
+  logoIcon({
+    bg: NAVY,
+    file: "assets-src/brand/imn-logo.png",
+    box: { imgW: 317, imgH: 497, x0: 0, y0: 0, x1: 298, y1: 484 },
+  }).then((b) => writeFile(OUT.iraqiyaIcon, b)),
 ]);
 
-console.log("[images] og.png, icon.png, apple-icon.png and favicon.ico generated");
+console.log("[images] og.png, icon.png, apple-icon.png, favicon.ico and brand app icons generated");
