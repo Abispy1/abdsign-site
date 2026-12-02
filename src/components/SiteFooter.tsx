@@ -4,8 +4,8 @@ import Wordmark from "@/components/Wordmark";
 const email = "contact@abdsignworks.com";
 
 const socials = [
-  { label: "Instagram", href: "#" }, // TODO: add real Instagram URL
-  { label: "LinkedIn", href: "#" }, // TODO: add real LinkedIn URL
+  { label: "Instagram", href: "https://www.instagram.com/abdsignworks" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/abdullah-al-azzawi-235a56221" },
   { label: "GitHub", href: "https://github.com/Abispy1" },
 ];
 
