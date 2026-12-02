@@ -143,7 +143,8 @@ export const seo = {
   ogImageAlt: "ABDSIGN® — Abdullah Al-Azzawi, UI/UX Designer & Frontend Developer · Baghdad",
   contact:
     "Get in touch with Abdullah Al-Azzawi, a UI/UX designer and frontend developer in Baghdad — by email, WhatsApp or LinkedIn.",
-  freeKits: "Free design kits and resources from ABDSIGN® by Abdullah Al-Azzawi.",
+  freeKits:
+    "Free resources for designers and developers from ABDSIGN®: an Arabic type guide, RTL and website checklists, and animation code. Comment the keyword on Instagram to get them.",
   topic: (title: string, description: string) =>
     `${title} work by Abdullah Al-Azzawi. ${description}`,
   styleguide: "Internal styleguide for the ABDSIGN® design system.",
@@ -165,8 +166,15 @@ export const contactPage = {
 export const freeKitsPage = {
   title: "Free Kits",
   heading: "Free Kits",
-  intro: "Design kits and resources I've made, free to download and use.",
-  cta: "Get it free",
+  intro:
+    "Free resources for designers and developers. Comment the keyword on Instagram and I'll send it to you in DMs.",
+  keywordLabel: "Comment this keyword",
+  copy: "Copy",
+  copied: "Copied",
+  copyKeywordLabel: (keyword: string) => `Copy keyword ${keyword}`,
+  copiedAnnouncement: (keyword: string) => `Keyword ${keyword} copied`,
+  instagramCta: "Comment it on Instagram",
+  downloadCta: "Download free",
   emptyTitle: "New kits coming soon",
   emptyText: "I'm preparing the first kits. Check back soon.",
 };

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Button from "@/components/Button";
 import Card from "@/components/Card";
 import Chip from "@/components/Chip";
 import Container from "@/components/Container";
+import CopyButton from "@/components/CopyButton";
 import Reveal from "@/components/Reveal";
+import SelectionHighlight from "@/components/SelectionHighlight";
 import { freeKits } from "@/content/free-kits";
-import { freeKitsPage as t, seo } from "@/content/site";
+import { freeKitsPage as t, seo, site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -15,12 +16,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/free-kits",
 });
 
-const gridPlaceholder = {
-  backgroundImage:
-    "linear-gradient(rgb(0 87 255 / 0.08) 1px, transparent 1px), linear-gradient(90deg, rgb(0 87 255 / 0.08) 1px, transparent 1px)",
-  backgroundSize: "32px 32px",
-  backgroundPosition: "-1px -1px",
-};
+const instagramUrl = site.socials.find((s) => s.label === "Instagram")!.href;
 
 export default function FreeKitsPage() {
   return (
@@ -37,42 +33,46 @@ export default function FreeKitsPage() {
             <p className="mx-auto mt-3 max-w-md text-muted">{t.emptyText}</p>
           </Card>
         ) : (
-          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 md:mt-16">
+          <ul className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2">
             {freeKits.map((kit, i) => (
-              <li key={kit.name}>
-                <Reveal delay={(i % 3) * 0.06} className="h-full">
-                  <Card className="flex h-full flex-col overflow-hidden p-2">
-                    <div
-                      className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-brand-soft"
-                      style={kit.cover ? undefined : gridPlaceholder}
-                    >
-                      {kit.cover && (
-                        <Image
-                          src={kit.cover}
-                          alt={`${kit.name} preview`}
-                          fill
-                          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                          className="object-cover"
-                        />
-                      )}
+              <li key={kit.keyword}>
+                <Reveal delay={(i % 2) * 0.06} className="h-full">
+                  <Card className="flex h-full flex-col gap-4 p-6 sm:p-8">
+                    <div>
+                      <Chip tone="neutral">{kit.format}</Chip>
                     </div>
-                    <div className="flex flex-1 flex-col gap-3 px-4 pt-5 pb-4">
-                      {kit.tags.length > 0 && (
-                        <ul className="flex flex-wrap gap-2">
-                          {kit.tags.map((tag) => (
-                            <li key={tag}>
-                              <Chip>{tag}</Chip>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                      <h2 className="text-h3">{kit.name}</h2>
-                      <p className="text-muted">{kit.description}</p>
-                      <div className="mt-auto pt-3">
-                        <Button href={kit.link} target="_blank" rel="noopener noreferrer">
-                          {t.cta}
-                        </Button>
+                    <h2 className="text-h3">{kit.name}</h2>
+                    <p className="text-muted">{kit.description}</p>
+
+                    {/* Keyword box */}
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-ink/10 bg-bg px-5 py-4">
+                      <div className="space-y-3">
+                        <p className="text-xs font-medium tracking-wide text-muted uppercase">
+                          {t.keywordLabel}
+                        </p>
+                        <p className="text-[clamp(1.75rem,1.4rem+1.2vw,2.25rem)] leading-none font-semibold tracking-[0.06em] text-ink">
+                          <SelectionHighlight>{kit.keyword}</SelectionHighlight>
+                        </p>
                       </div>
+                      <CopyButton
+                        text={kit.keyword}
+                        label={t.copy}
+                        copiedLabel={t.copied}
+                        ariaLabel={t.copyKeywordLabel(kit.keyword)}
+                        announcement={t.copiedAnnouncement(kit.keyword)}
+                      />
+                    </div>
+
+                    <div className="mt-auto pt-2">
+                      {kit.link ? (
+                        <Button href={kit.link} target="_blank" rel="noopener noreferrer">
+                          {t.downloadCta}
+                        </Button>
+                      ) : (
+                        <Button href={instagramUrl} target="_blank" rel="noopener noreferrer">
+                          {t.instagramCta}
+                        </Button>
+                      )}
                     </div>
                   </Card>
                 </Reveal>
