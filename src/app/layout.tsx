@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Jost } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import { site } from "@/content/site";
 import "./globals.css";
 
 const jost = Jost({
@@ -12,8 +13,11 @@ const jost = Jost({
 });
 
 export const metadata: Metadata = {
-  title: "ABDSIGN®",
-  description: "Placeholder description",
+  title: {
+    default: site.title,
+    template: `%s · ${site.name}`,
+  },
+  description: site.description,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

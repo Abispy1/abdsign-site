@@ -1,9 +1,9 @@
 import Link from "next/link";
-import Button from "@/components/Button";
 import Container from "@/components/Container";
+import CvButton from "@/components/CvButton";
 import MobileMenu from "@/components/MobileMenu";
 import Wordmark from "@/components/Wordmark";
-import { cvHref, navItems } from "@/components/nav";
+import { navItems } from "@/components/nav";
 
 export default function SiteHeader() {
   return (
@@ -29,9 +29,7 @@ export default function SiteHeader() {
         </nav>
 
         <div className="hidden md:block">
-          <Button href={cvHref} size="sm">
-            Download CV
-          </Button>
+          <CvButton variant="primary" size="sm" />
         </div>
 
         <MobileMenu />

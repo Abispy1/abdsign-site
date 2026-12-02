@@ -39,6 +39,12 @@
     color-scheme: light;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   /* Design-canvas background: faint grid with small "+" marks at intersections */
   body {
     background-color: var(--color-bg);

@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import Button from "@/components/Button";
-import { cvHref, navItems } from "@/components/nav";
+import CvButton from "@/components/CvButton";
+import { navItems } from "@/components/nav";
 
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
@@ -59,9 +59,7 @@ export default function MobileMenu() {
               </li>
             ))}
           </ul>
-          <Button href={cvHref} onClick={close} className="mt-5 w-full">
-            Download CV
-          </Button>
+          <CvButton variant="primary" onClick={close} className="mt-5 w-full" />
         </nav>
       </div>
     </div>

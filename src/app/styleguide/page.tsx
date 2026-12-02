@@ -8,7 +8,7 @@ import Reveal from "@/components/Reveal";
 import Wordmark from "@/components/Wordmark";
 
 export const metadata: Metadata = {
-  title: "Styleguide · ABDSIGN®",
+  title: "Styleguide",
   robots: { index: false, follow: false },
 };
 
