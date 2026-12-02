@@ -6,9 +6,11 @@ import Chip from "@/components/Chip";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import Wordmark from "@/components/Wordmark";
+import { seo } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Styleguide",
+  ...pageMetadata({ title: "Styleguide", description: seo.styleguide, path: "/styleguide" }),
   robots: { index: false, follow: false },
 };
 

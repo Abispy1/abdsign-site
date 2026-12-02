@@ -13,7 +13,9 @@ import Reveal from "@/components/Reveal";
 import { getCaseStudy } from "@/content/case-studies";
 import { getNextProject, getProject, getTopic, projects } from "@/content/projects";
 import { caseStudyPage as t } from "@/content/site";
+import { getCover } from "@/lib/covers";
 import { getGalleryImages } from "@/lib/gallery";
+import { pageMetadata } from "@/lib/seo";
 
 // One static page per case study at build time
 export function generateStaticParams() {
@@ -23,7 +25,15 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
-  return project ? { title: project.title, description: project.summary } : {};
+  if (!project) return {};
+  const cover = getCover(project.slug);
+  return pageMetadata({
+    title: project.title,
+    description: getCaseStudy(slug)?.overview || project.summary,
+    path: `/work/${project.slug}`,
+    // Use the project's cover as the share image when it exists
+    ...(cover ? { image: { url: cover, alt: `${project.title} cover` } } : {}),
+  });
 }
 
 /** A page section that only renders when it has content */

@@ -8,20 +8,29 @@ const liveAppCount = projects.filter((p) => caseStudies[p.slug]?.appStoreUrl).le
 
 export const site = {
   name: "Abdullah Al-Azzawi",
+  url: "https://abdsignworks.com",
+  jobTitle: "UI/UX Designer & Frontend Developer",
   title: "Abdullah Al-Azzawi — UI/UX Designer & Frontend Developer",
   description:
     "UI/UX designer & frontend developer based in Baghdad. I design and build Arabic-first web and mobile products.",
   email: "contact@abdsignworks.com",
   location: "Based in Baghdad, Iraq · Working worldwide",
+  city: "Baghdad",
+  country: "Iraq",
+  whatsapp: { display: "+964 781 860 9575", href: "https://wa.me/9647818609575" },
   timeZone: "Asia/Baghdad",
   cv: {
     href: "/Abdullah-Al-Azzawi-CV.pdf",
     label: "Download CV",
   },
   socials: [
-    { label: "Instagram", href: "https://www.instagram.com/abdsignworks" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/abdullah-al-azzawi-235a56221" },
-    { label: "GitHub", href: "https://github.com/Abispy1" },
+    { label: "Instagram", href: "https://www.instagram.com/abdsignworks", handle: "@abdsignworks" },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/abdullah-al-azzawi-235a56221",
+      handle: "Abdullah Al-Azzawi",
+    },
+    { label: "GitHub", href: "https://github.com/Abispy1", handle: "Abispy1" },
   ],
 };
 
@@ -127,6 +136,47 @@ export const caseStudyPage = {
   previousImage: "Previous image",
   nextImage: "Next image",
   nextProject: "Next project",
+};
+
+/** Per-page SEO descriptions (each page gets its own) */
+export const seo = {
+  ogImageAlt: "ABDSIGN® — Abdullah Al-Azzawi, UI/UX Designer & Frontend Developer · Baghdad",
+  contact:
+    "Get in touch with Abdullah Al-Azzawi, a UI/UX designer and frontend developer in Baghdad — by email, WhatsApp or LinkedIn.",
+  freeKits: "Free design kits and resources from ABDSIGN® by Abdullah Al-Azzawi.",
+  topic: (title: string, description: string) =>
+    `${title} work by Abdullah Al-Azzawi. ${description}`,
+  styleguide: "Internal styleguide for the ABDSIGN® design system.",
+  notFound: "This page doesn't exist.",
+};
+
+export const contactPage = {
+  title: "Contact",
+  heading: "Let's work together",
+  intro: "Tell me about your project and I'll get back to you.",
+  emailLabel: "Email",
+  whatsappLabel: "WhatsApp",
+  copy: "Copy",
+  copied: "Copied",
+  copyEmailLabel: "Copy email address",
+  copiedAnnouncement: "Email address copied",
+};
+
+export const freeKitsPage = {
+  title: "Free Kits",
+  heading: "Free Kits",
+  intro: "Design kits and resources I've made, free to download and use.",
+  cta: "Get it free",
+  emptyTitle: "New kits coming soon",
+  emptyText: "I'm preparing the first kits. Check back soon.",
+};
+
+export const notFoundPage = {
+  title: "Page not found",
+  heading: "This page doesn't exist",
+  text: "The link may be old or mistyped. Here are two good places to go instead.",
+  home: { label: "Go home", href: "/" },
+  work: { label: "See my work", href: "/#topics" },
 };
 
 /** Small labels reused across components */

@@ -1,0 +1,7 @@
+# Cloudflare Pages redirects — https://developers.cloudflare.com/pages/configuration/redirects/
+#
+# One rule per line:  <old path>  <new path>  [status]
+# Use 301 for permanent moves (keeps search ranking). Lines starting with # are comments.
+#
+# Old Framer URLs go here, for example:
+# /old-framer-page   /work/al-iraqiya   301

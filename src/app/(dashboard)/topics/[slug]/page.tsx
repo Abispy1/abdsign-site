@@ -7,7 +7,8 @@ import DashboardShell from "@/components/dashboard/DashboardShell";
 import ProjectCard from "@/components/ProjectCard";
 import Reveal from "@/components/Reveal";
 import { getProjectsByTopic, getTopic, topics } from "@/content/projects";
-import { projectCount, topicPage } from "@/content/site";
+import { projectCount, seo, topicPage } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
 // One static page per topic at build time
 export function generateStaticParams() {
@@ -17,7 +18,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/topics/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const topic = getTopic(slug);
-  return topic ? { title: topic.title, description: topic.description } : {};
+  if (!topic) return {};
+  return pageMetadata({
+    title: topic.title,
+    description: seo.topic(topic.title, topic.description),
+    path: `/topics/${topic.slug}`,
+    // Topics with no projects are just a "coming soon" card: keep them out of search
+    noindex: getProjectsByTopic(topic.slug).length === 0,
+  });
 }
 
 export default async function TopicPage({ params }: PageProps<"/topics/[slug]">) {
