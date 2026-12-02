@@ -1,5 +1,11 @@
 // All homepage text lives here. Edit freely; components read from this file.
 
+import { caseStudies } from "@/content/case-studies";
+import { projects } from "@/content/projects";
+
+/** Projects whose case study has an App Store link (updates by itself) */
+const liveAppCount = projects.filter((p) => caseStudies[p.slug]?.appStoreUrl).length;
+
 export const site = {
   name: "Abdullah Al-Azzawi",
   title: "Abdullah Al-Azzawi — UI/UX Designer & Frontend Developer",
@@ -43,7 +49,7 @@ export const nav = [
 /** Shown in the dashboard top bar: big number, small label next to it */
 export const stats = [
   { number: "5", label: "Years in design" },
-  { number: "2", label: "Apps live on the App Store" },
+  { number: String(liveAppCount), label: "Apps live on the App Store" },
   { number: "3", label: "Languages", detail: "Arabic, English, Turkish" },
 ];
 
@@ -126,7 +132,6 @@ export const caseStudyPage = {
 /** Small labels reused across components */
 export const ui = {
   viewCaseStudy: "View case study",
-  concept: "Concept",
   launchingSoon: "Launching soon",
   comingSoon: "Coming soon",
   project: "project",

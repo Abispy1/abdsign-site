@@ -96,42 +96,6 @@ export const caseStudies: Record<string, CaseStudy> = {
     result: "", // TODO: add the result
     galleryCaptions: [], // TODO: add gallery images + captions
   },
-
-  "pulse-tracker": {
-    role: "", // TODO: add role
-    year: null, // TODO: add year
-    tools: [], // TODO: add tools
-    platform: "", // TODO: add platform
-    overview: "Concept app design exploring pulse and heart-rate tracking.", // TODO: confirm the topic
-    challenge: "", // TODO: add the challenge
-    whatIDid: [], // TODO: add what you did
-    result: "", // TODO: add the result
-    galleryCaptions: [], // TODO: add gallery images + captions
-  },
-
-  insightflow: {
-    role: "", // TODO: add role
-    year: null, // TODO: add year
-    tools: [], // TODO: add tools
-    platform: "", // TODO: add platform
-    overview: "Concept app design exploring data insights and analytics.", // TODO: confirm the topic
-    challenge: "", // TODO: add the challenge
-    whatIDid: [], // TODO: add what you did
-    result: "", // TODO: add the result
-    galleryCaptions: [], // TODO: add gallery images + captions
-  },
-
-  "vendora-wallet": {
-    role: "", // TODO: add role
-    year: null, // TODO: add year
-    tools: [], // TODO: add tools
-    platform: "", // TODO: add platform
-    overview: "Concept app design exploring a digital wallet.", // TODO: confirm the topic
-    challenge: "", // TODO: add the challenge
-    whatIDid: [], // TODO: add what you did
-    result: "", // TODO: add the result
-    galleryCaptions: [], // TODO: add gallery images + captions
-  },
 };
 
 export const getCaseStudy = (slug: string): CaseStudy | undefined => caseStudies[slug];

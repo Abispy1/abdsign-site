@@ -27,13 +27,6 @@ export default function ProjectChips({
           </Chip>
         </li>
       )}
-      {project.concept && (
-        <li>
-          <Chip tone="neutral" className="border-dashed">
-            {ui.concept}
-          </Chip>
-        </li>
-      )}
     </ul>
   );
 }

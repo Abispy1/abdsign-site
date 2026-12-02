@@ -15,8 +15,6 @@ export type Project = {
   topics: Topic["slug"][];
   summary: string;
   featured?: boolean;
-  /** Concept / self-initiated work, shown with a "Concept" chip */
-  concept?: boolean;
   /** Not live yet: shows a "Launching soon" chip and never a "Visit website" button */
   launchingSoon?: boolean;
 };
@@ -88,30 +86,9 @@ export const projects: Project[] = [
   {
     slug: "drtagy",
     title: "DR.TAGY Website",
-    topics: ["frontend-development", "e-commerce-marketing"],
+    topics: ["frontend-development", "e-commerce-marketing", "ui-ux-design"],
     summary: "E-commerce website for DR.TAGY Cosmetics.",
     featured: true,
-  },
-  {
-    slug: "pulse-tracker",
-    title: "Pulse Tracker",
-    topics: ["ui-ux-design"],
-    summary: "Concept app design.", // TODO: write a one-line summary
-    concept: true,
-  },
-  {
-    slug: "insightflow",
-    title: "InsightFlow",
-    topics: ["ui-ux-design"],
-    summary: "Concept app design.", // TODO: write a one-line summary
-    concept: true,
-  },
-  {
-    slug: "vendora-wallet",
-    title: "Vendora Wallet",
-    topics: ["ui-ux-design"],
-    summary: "Concept app design.", // TODO: write a one-line summary
-    concept: true,
   },
 ];
 
