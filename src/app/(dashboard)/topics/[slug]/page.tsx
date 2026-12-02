@@ -63,7 +63,7 @@ export default async function TopicPage({ params }: PageProps<"/topics/[slug]">)
           {related.map((p, i) => (
             <li key={p.slug}>
               <Reveal delay={(i % 2) * 0.08} className="h-full">
-                <ProjectCard project={p} />
+                <ProjectCard project={p} fromTopic={topic.slug} />
               </Reveal>
             </li>
           ))}

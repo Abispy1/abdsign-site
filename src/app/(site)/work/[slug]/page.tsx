@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import Button from "@/components/Button";
 import Card from "@/components/Card";
+import BackToTopic from "@/components/case-study/BackToTopic";
 import Gallery from "@/components/case-study/Gallery";
 import Container from "@/components/Container";
 import LangText from "@/components/LangText";
@@ -59,7 +60,11 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
   if (!project) notFound();
 
   const cs = getCaseStudy(slug);
-  const topic = getTopic(project.topics[0]);
+  // Every topic this project belongs to; the back link picks the one in ?from= (or the first)
+  const backTopics = project.topics.flatMap((slug) => {
+    const topic = getTopic(slug);
+    return topic ? [{ slug: topic.slug, title: topic.title }] : [];
+  });
   const next = getNextProject(slug);
   const gallery = getGalleryImages(slug).map((src, i) => ({
     src,
@@ -80,20 +85,7 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
   return (
     <main className="flex-1 py-10 md:py-16">
       <Container>
-        {topic && (
-          <Link
-            href={`/topics/${topic.slug}`}
-            className="group inline-flex items-center gap-2 rounded-full text-sm font-medium text-muted transition-colors hover:text-brand"
-          >
-            <span
-              aria-hidden="true"
-              className="transition-transform group-hover:-translate-x-0.5 motion-reduce:transition-none"
-            >
-              ←
-            </span>
-            {t.backTo} {topic.title}
-          </Link>
-        )}
+        <BackToTopic topics={backTopics} label={t.backTo} />
 
         <header className="mt-8 space-y-5">
           <h1 className="max-w-4xl text-h1">{project.title}</h1>

@@ -10,14 +10,17 @@ export default function ProjectCard({
   project,
   large = false,
   sizes = "(min-width: 768px) 50vw, 100vw",
+  fromTopic,
 }: {
   project: Project;
+  /** Topic page this card is on; the case study's back link returns there */
+  fromTopic?: string;
   large?: boolean;
   sizes?: string;
 }) {
   return (
     <Link
-      href={`/work/${project.slug}`}
+      href={fromTopic ? `/work/${project.slug}?from=${fromTopic}` : `/work/${project.slug}`}
       className="group block h-full rounded-3xl focus-visible:outline-offset-4"
     >
       <Card className="flex h-full flex-col overflow-hidden p-2 transition-[border-color,box-shadow] duration-300 group-hover:border-brand/30 group-hover:shadow-[0_16px_40px_-20px_rgb(0_87_255/0.35)]">
