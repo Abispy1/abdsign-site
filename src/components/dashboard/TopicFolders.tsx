@@ -17,13 +17,18 @@ const themes: FolderTheme[] = [
 ];
 
 /**
- * Desktop columns for n folders: up to 3 in one row, otherwise 2 rows
- * (6 → 3×2, 5 → 3+2, 4 → 2×2, 3 → 3×1, 2 → 2×1, 1 → 1).
+ * Desktop columns for n visible folders:
+ * ≤3 → one row · 4 → 2×2 · 5 → 3 columns (3 on top, 2 below) · 6 → 3×2 · more → 2 rows.
  */
-const desktopCols = (n: number) => (n <= 3 ? n : Math.ceil(n / 2));
+const desktopCols = (n: number) => {
+  if (n <= 3) return n;
+  if (n === 4) return 2;
+  if (n === 5 || n === 6) return 3;
+  return Math.ceil(n / 2);
+};
 
 /**
- * Grid of topic folders (topics with `hidden: true` are skipped).
+ * Grid of topic folders. Hidden topics and topics with no projects are skipped (visibleTopics).
  *
  * Desktop one-screen ("fit"): folders are small fixed-size icons, clamp(180px, 14vw, 250px)
  * wide, centered vertically in the leftover space. Columns are spread with space-between:

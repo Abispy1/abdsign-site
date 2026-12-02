@@ -127,6 +127,7 @@ export const caseStudyPage = {
 export const ui = {
   viewCaseStudy: "View case study",
   concept: "Concept",
+  launchingSoon: "Launching soon",
   comingSoon: "Coming soon",
   project: "project",
   projects: "projects",

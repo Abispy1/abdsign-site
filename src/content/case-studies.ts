@@ -43,11 +43,12 @@ export const caseStudies: Record<string, CaseStudy> = {
 
   "river-gym": {
     role: "UI/UX Designer",
-    year: null, // TODO: add year
+    year: 2025,
     tools: [], // TODO: add tools
     platform: "iOS app",
-    appStoreUrl: undefined, // TODO: add App Store URL
-    overview: "Fitness app designed end to end — now live on the App Store.",
+    appStoreUrl: "https://apps.apple.com/app/id6755570599",
+    overview:
+      "A role-based gym management app for The River Health Club in Iraq. Members track their fitness progress and manage their membership in one place.",
     challenge: "", // TODO: add the challenge
     whatIDid: [], // TODO: add what you did
     result: "", // TODO: add the result
@@ -56,11 +57,27 @@ export const caseStudies: Record<string, CaseStudy> = {
 
   "lee-gym": {
     role: "UI/UX Designer",
-    year: null, // TODO: add year
+    year: 2026,
     tools: [], // TODO: add tools
     platform: "iOS app",
-    appStoreUrl: undefined, // TODO: add App Store URL
-    overview: "Fitness app designed end to end — now live on the App Store.",
+    appStoreUrl: "https://apps.apple.com/app/id6776278378",
+    overview:
+      "A companion app for Le Fitness Center members. They can view their membership, follow classes and freeze it when they need a break.",
+    challenge: "", // TODO: add the challenge
+    whatIDid: [], // TODO: add what you did
+    result: "", // TODO: add the result
+    galleryCaptions: [], // TODO: add gallery images + captions
+  },
+
+  // Arabic text in any field is wrapped in <span lang="ar" dir="rtl"> automatically
+  "dora-poultry": {
+    role: "UI/UX Designer",
+    year: 2026,
+    tools: [], // TODO: add tools
+    platform: "iOS app",
+    appStoreUrl: "https://apps.apple.com/app/id6757960090",
+    overview:
+      "A product catalog and ordering app for Dora Poultry (مجزرة الدورة). Customers browse products, add them to a cart and send the order on WhatsApp in one tap. The team then confirms it and arranges delivery.",
     challenge: "", // TODO: add the challenge
     whatIDid: [], // TODO: add what you did
     result: "", // TODO: add the result

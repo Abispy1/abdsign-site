@@ -19,6 +19,14 @@ export default function ProjectChips({
           <Chip tone={tone}>{getTopic(slug)?.title ?? slug}</Chip>
         </li>
       ))}
+      {project.launchingSoon && (
+        <li>
+          <Chip tone="neutral" className="gap-1.5">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-amber-500" />
+            {ui.launchingSoon}
+          </Chip>
+        </li>
+      )}
       {project.concept && (
         <li>
           <Chip tone="neutral" className="border-dashed">

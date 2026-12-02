@@ -6,6 +6,7 @@ import Button from "@/components/Button";
 import Card from "@/components/Card";
 import Gallery from "@/components/case-study/Gallery";
 import Container from "@/components/Container";
+import LangText from "@/components/LangText";
 import ProjectChips from "@/components/ProjectChips";
 import ProjectCover from "@/components/ProjectCover";
 import Reveal from "@/components/Reveal";
@@ -55,6 +56,9 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
     caption: cs?.galleryCaptions[i] || undefined,
   }));
 
+  // Not live yet → never link to a website, even if a URL is set
+  const liveUrl = project.launchingSoon ? undefined : cs?.liveUrl;
+
   // Meta cards: only the ones with a value
   const meta = [
     { label: t.meta.role, value: cs?.role },
@@ -83,7 +87,9 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
 
         <header className="mt-8 space-y-5">
           <h1 className="max-w-4xl text-h1">{project.title}</h1>
-          <p className="max-w-2xl text-lg text-muted md:text-xl">{project.summary}</p>
+          <p className="max-w-2xl text-lg text-muted md:text-xl">
+            <LangText text={project.summary} />
+          </p>
           <ProjectChips project={project} />
         </header>
 
@@ -98,14 +104,14 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
           </dl>
         )}
 
-        {(cs?.liveUrl || cs?.appStoreUrl) && (
+        {(liveUrl || cs?.appStoreUrl) && (
           <div className="mt-6 flex flex-wrap gap-3">
-            {cs.liveUrl && (
-              <Button href={cs.liveUrl} target="_blank" rel="noopener noreferrer">
+            {liveUrl && (
+              <Button href={liveUrl} target="_blank" rel="noopener noreferrer">
                 {t.visitWebsite}
               </Button>
             )}
-            {cs.appStoreUrl && (
+            {cs?.appStoreUrl && (
               <Button
                 href={cs.appStoreUrl}
                 variant="secondary"
@@ -129,13 +135,17 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
         <div className="mt-6">
           {cs?.overview.trim() && (
             <Section title={t.sections.overview}>
-              <p className={prose}>{cs.overview}</p>
+              <p className={prose}>
+                <LangText text={cs.overview} />
+              </p>
             </Section>
           )}
 
           {cs?.challenge.trim() && (
             <Section title={t.sections.challenge}>
-              <p className={prose}>{cs.challenge}</p>
+              <p className={prose}>
+                <LangText text={cs.challenge} />
+              </p>
             </Section>
           )}
 
@@ -148,7 +158,9 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
                       aria-hidden="true"
                       className="mt-[0.7em] size-2 shrink-0 rounded-full bg-brand"
                     />
-                    {item}
+                    <span>
+                      <LangText text={item} />
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -157,7 +169,9 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
 
           {cs?.result.trim() && (
             <Section title={t.sections.result}>
-              <p className={prose}>{cs.result}</p>
+              <p className={prose}>
+                <LangText text={cs.result} />
+              </p>
             </Section>
           )}
 

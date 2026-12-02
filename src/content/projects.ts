@@ -17,6 +17,8 @@ export type Project = {
   featured?: boolean;
   /** Concept / self-initiated work, shown with a "Concept" chip */
   concept?: boolean;
+  /** Not live yet: shows a "Launching soon" chip and never a "Visit website" button */
+  launchingSoon?: boolean;
 };
 // Year, role, tools and live / App Store links live in src/content/case-studies.ts
 
@@ -34,6 +36,7 @@ export const topics: Topic[] = [
   {
     slug: "branding",
     title: "Branding",
+    hidden: true,
     description: "Identities, logos and the systems that keep a brand consistent.",
   },
   {
@@ -61,19 +64,26 @@ export const projects: Project[] = [
     summary:
       "Bilingual Arabic/English media platform with full RTL/LTR support, editorial interfaces and admin panels, built with Next.js, TypeScript and Tailwind.",
     featured: true,
+    launchingSoon: true,
   },
   {
     slug: "river-gym",
-    title: "River Gym App",
+    title: "The River Health Club",
     topics: ["ui-ux-design"],
     summary: "Fitness app design, live on the App Store.",
     featured: true,
   },
   {
     slug: "lee-gym",
-    title: "Lee Gym App",
+    title: "Le Fitness Center",
     topics: ["ui-ux-design"],
     summary: "Fitness & wellness app design, live on the App Store.",
+  },
+  {
+    slug: "dora-poultry",
+    title: "Dora Poultry",
+    topics: ["ui-ux-design"],
+    summary: "Product catalog and WhatsApp ordering app",
   },
   {
     slug: "drtagy",
@@ -107,14 +117,19 @@ export const projects: Project[] = [
 
 export const coverPath = (slug: string) => `/images/projects/${slug}.jpg`;
 
-/** Topics shown as folders on the homepage */
-export const visibleTopics = topics.filter((t) => !t.hidden);
-
 export const getTopic = (slug: string) => topics.find((t) => t.slug === slug);
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 export const getProjectsByTopic = (slug: string) =>
   projects.filter((p) => p.topics.includes(slug));
 export const featuredProjects = projects.filter((p) => p.featured);
+
+/**
+ * Topics shown as folders on the homepage: not `hidden`, and with at least one project.
+ * Empty topics (e.g. Graphic Design) appear on their own once a project uses them.
+ */
+export const visibleTopics = topics.filter(
+  (t) => !t.hidden && getProjectsByTopic(t.slug).length > 0,
+);
 
 /** The project after this one in the list (wraps around to the first) */
 export const getNextProject = (slug: string) => {

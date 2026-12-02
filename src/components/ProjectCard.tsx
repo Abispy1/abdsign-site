@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Card from "@/components/Card";
 import ProjectChips from "@/components/ProjectChips";
+import LangText from "@/components/LangText";
 import ProjectCover from "@/components/ProjectCover";
 import type { Project } from "@/content/projects";
 import { ui } from "@/content/site";
@@ -28,7 +29,9 @@ export default function ProjectCard({
         <div className="flex flex-1 flex-col gap-3 px-4 pt-5 pb-4 sm:px-5">
           <ProjectChips project={project} />
           <h3 className="text-h3 transition-colors group-hover:text-brand">{project.title}</h3>
-          <p className="text-muted">{project.summary}</p>
+          <p className="text-muted">
+            <LangText text={project.summary} />
+          </p>
           <span className="mt-auto inline-flex items-center gap-2 pt-2 text-[0.95rem] font-medium">
             {ui.viewCaseStudy}
             <span
