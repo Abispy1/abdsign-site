@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Container from "@/components/Container";
 
 export default function PageShell({
   title,
@@ -8,9 +9,11 @@ export default function PageShell({
   children?: ReactNode;
 }) {
   return (
-    <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-12">
-      <h1 className="mb-6 text-3xl font-bold">{title}</h1>
-      <div className="space-y-4">{children}</div>
+    <main className="flex-1 py-16">
+      <Container>
+        <h1 className="mb-6 text-h1">{title}</h1>
+        <div className="space-y-4">{children}</div>
+      </Container>
     </main>
   );
 }

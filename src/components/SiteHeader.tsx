@@ -1,28 +1,41 @@
 import Link from "next/link";
-
-const nav = [
-  { href: "/", label: "Home" },
-  { href: "/free-kits", label: "Free Kits" },
-  { href: "/contact", label: "Contact" },
-];
+import Button from "@/components/Button";
+import Container from "@/components/Container";
+import MobileMenu from "@/components/MobileMenu";
+import Wordmark from "@/components/Wordmark";
+import { cvHref, navItems } from "@/components/nav";
 
 export default function SiteHeader() {
   return (
-    <header className="border-b border-foreground/10">
-      <nav className="mx-auto flex max-w-4xl items-center gap-6 px-4 py-4">
-        <Link href="/" className="font-semibold">
-          ABDSIGN
+    <header className="sticky top-0 z-40 border-b border-ink/10 bg-bg/85 backdrop-blur-md">
+      <Container className="relative flex h-16 items-center gap-6">
+        <Link href="/" aria-label="ABDSIGN home" className="shrink-0 py-2">
+          <Wordmark size="sm" />
         </Link>
-        <ul className="ml-auto flex gap-4 text-sm">
-          {nav.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} className="hover:underline">
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+
+        <nav aria-label="Main" className="ml-auto hidden md:block">
+          <ul className="flex items-center gap-1">
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="rounded-full px-4 py-2 text-[0.95rem] font-medium text-ink transition-colors hover:bg-ink/[0.06]"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="hidden md:block">
+          <Button href={cvHref} size="sm">
+            Download CV
+          </Button>
+        </div>
+
+        <MobileMenu />
+      </Container>
     </header>
   );
 }

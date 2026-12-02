@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ABDSIGN design tokens (light theme only) */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --color-brand: #0057ff;
+  --color-brand-soft: #e0ecfc;
+  --color-bg: #f8f8f8;
+  --color-surface: #ffffff;
+  --color-ink: #2f3b4d;
+  --color-navy: #0c1224;
+  /* ink at ~72% on bg: the lightest mix that keeps 4.5:1 contrast for small text */
+  --color-muted: #67707d;
+
+  /* Type scale: use as text-h1 … text-h4 */
+  --text-h1: clamp(2.25rem, 1.6rem + 3vw, 4rem);
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 600;
+  --text-h2: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h2--font-weight: 600;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--font-weight: 600;
+  --text-h4: 1.25rem;
+  --text-h4--line-height: 1.3;
+  --text-h4--font-weight: 500;
+
+  --shadow-soft: 0 1px 2px rgb(12 18 36 / 0.04), 0 8px 24px -12px rgb(12 18 36 / 0.08);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Design-canvas background: faint grid with small "+" marks at intersections */
+  body {
+    background-color: var(--color-bg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 0V80M0 40H80' stroke='%232F3B4D' stroke-opacity='0.045' stroke-width='1'/%3E%3Cpath d='M40 35V45M35 40H45' stroke='%232F3B4D' stroke-opacity='0.16' stroke-width='1'/%3E%3C/svg%3E");
+    background-position: -40px -40px;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-soft);
+    color: var(--color-navy);
+  }
+
+  /* Visible keyboard focus on every interactive element */
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
 }
