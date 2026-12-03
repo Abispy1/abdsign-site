@@ -45,6 +45,11 @@ export const topics: Topic[] = [
     slug: "ui-ux-design",
     title: "UI/UX Design",
     description: "Product interfaces for web and mobile, designed Arabic-first.",
+    preview: [
+      { src: "/images/projects/river-gym-icon.png", kind: "icon" },
+      { src: "/images/projects/lee-gym-icon.png", kind: "icon" },
+      { src: "/images/projects/dora-poultry-icon.png", kind: "icon" },
+    ],
   },
   {
     slug: "frontend-development",
