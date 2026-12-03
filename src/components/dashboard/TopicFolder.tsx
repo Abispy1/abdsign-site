@@ -9,7 +9,7 @@ import { useState } from "react";
  * One folder preview: an app icon (iOS-style), a tool logo on a white tile (same shape as
  * an icon), or a 4:3 cover card (src null = grid placeholder).
  */
-export type FolderPreview = { kind: "icon" | "tile" | "cover"; src: string | null };
+export type FolderPreview = { kind: "icon" | "tile" | "app" | "cover"; src: string | null };
 export type FolderTheme = {
   back: string;
   front: string;
@@ -35,7 +35,7 @@ const slots: Record<number, { center: number; rotate: number }[]> = {
 
 // Cover cards are 4:3 at 40% of the folder width; icons and tiles are square at 30%, so all
 // are the same height and peek out of the folder by the same amount.
-const WIDTH = { cover: 40, icon: 30, tile: 30 };
+const WIDTH = { cover: 40, icon: 30, tile: 30, app: 30 };
 
 const spring = { type: "spring", stiffness: 320, damping: 24 } as const;
 
@@ -122,6 +122,21 @@ export default function TopicFolder({
                 hover: { y: "-22%", rotate: pos.rotate * 1.2, transition: { ...spring, delay: i * 0.03 } },
               },
             };
+
+            // Finished app icon (already a rounded square): shown as it is, with a soft shadow
+            // that follows its shape
+            if (p.kind === "app" && p.src) {
+              return (
+                <motion.div
+                  key={i}
+                  aria-hidden="true"
+                  className="absolute top-[17%] aspect-square drop-shadow-[0_5px_8px_rgb(12_18_36/0.35)]"
+                  {...motionProps}
+                >
+                  <Image src={p.src} alt="" fill sizes="128px" className="object-contain" />
+                </motion.div>
+              );
+            }
 
             // Tool logo, centered on a white rounded-square tile (same shape as an app icon)
             if (p.kind === "tile" && p.src) {

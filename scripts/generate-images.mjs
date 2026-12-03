@@ -5,6 +5,8 @@
 //   src/app/favicon.ico    16 / 32 / 48 px
 //   public/images/projects/drtagy-icon.png     512×512 gold deer on DR.TAGY green (homepage folders)
 //   public/images/projects/al-iraqiya-icon.png 512×512 white IMN emblem on navy   (homepage folders)
+//   public/images/tools/figma-app-icon.svg     Figma's logo on a #1E1E1E app-icon square, same shape
+//                                              as Adobe's Photoshop/Illustrator icons (homepage folder)
 //   (logo sources live in assets-src/brand/)
 //
 // Rendering uses next/og (bundled with Next.js, no extra install) with Jost from Google Fonts.
@@ -26,6 +28,7 @@ const OUT = {
   favicon: path.join(root, "src/app/favicon.ico"),
   drtagyIcon: path.join(root, "public/images/projects/drtagy-icon.png"),
   iraqiyaIcon: path.join(root, "public/images/projects/al-iraqiya-icon.png"),
+  figmaAppIcon: path.join(root, "public/images/tools/figma-app-icon.svg"),
 };
 
 const BRAND = "#0057FF";
@@ -207,6 +210,26 @@ async function logoIcon({ bg, file, box, heightPct = 0.6, size = 512 }) {
   );
 }
 
+// --- Figma "app icon" (plain SVG, no fonts needed) -------------------------------------
+// Figma's logo paths are used unmodified; only the viewBox frames them. The background is
+// Adobe's own rounded-square path from photoshop.svg, so size and corner radius match exactly.
+async function figmaAppIcon() {
+  const figma = await readFile(path.join(root, "assets-src/brand/tools/figma.svg"), "utf8");
+  const adobe = await readFile(path.join(root, "public/images/tools/photoshop.svg"), "utf8");
+  const logo = figma.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "").trim();
+  const square = adobe.match(/<path id="Vector" d="([^"]+)"/)[1];
+  // Logo bounds in Figma's 1024×1280 artwork: x 312–712, y 340–940 (400×600). Shown at 50% height.
+  const h = 120;
+  const w = (h * 400) / 600;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+<path d="${square}" fill="#1E1E1E"/>
+<svg x="${(240 - w) / 2}" y="${(240 - h) / 2}" width="${w}" height="${h}" viewBox="312 340 400 600" fill="none">
+${logo}
+</svg>
+</svg>
+`;
+}
+
 // --- write ----------------------------------------------------------------------------
 const faviconPngs = await Promise.all(
   [16, 32, 48].map(async (size) => ({ size, data: await render(letterA(size, true), size, size) })),
@@ -229,6 +252,7 @@ await Promise.all([
     file: "assets-src/brand/imn-logo.png",
     box: { imgW: 317, imgH: 497, x0: 0, y0: 0, x1: 298, y1: 484 },
   }).then((b) => writeFile(OUT.iraqiyaIcon, b)),
+  figmaAppIcon().then((svg) => writeFile(OUT.figmaAppIcon, svg)),
 ]);
 
-console.log("[images] og.png, icon.png, apple-icon.png, favicon.ico and brand app icons generated");
+console.log("[images] og.png, icon.png, apple-icon.png, favicon.ico, brand app icons and Figma app icon generated");

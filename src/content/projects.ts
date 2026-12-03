@@ -2,20 +2,23 @@
 // If a cover file is missing, the site shows a placeholder card instead.
 
 import { certifications } from "@/content/certifications";
+import { freeKits } from "@/content/free-kits";
 
 /**
  * One image in a homepage folder preview:
  * - "icon": a full-bleed app icon, shown as an iOS-style rounded square
  * - "tile": a tool logo, centered on a white rounded-square tile (same shape as icons)
+ * - "app": an icon file that is already a finished app icon (e.g. Adobe's rounded squares),
+ *   shown exactly as it is, with only a soft shadow
  * - "card": a photo/screenshot, shown as a 4:3 card
  */
-export type PreviewItem = { src: string; kind: "icon" | "tile" | "card" };
+export type PreviewItem = { src: string; kind: "icon" | "tile" | "app" | "card" };
 
 export type Topic = {
   slug: string;
   title: string;
   description: string;
-  /** Hide this topic's folder on the homepage (its /topics page still exists) */
+  /** Hide this topic: no homepage folder and no /topics page */
   hidden?: boolean;
   /** Custom folder preview (up to 3). Without it the folder previews the topic's projects. */
   preview?: PreviewItem[];
@@ -69,21 +72,23 @@ export const topics: Topic[] = [
   {
     slug: "graphic-design",
     title: "Graphic Design",
-    description: "Instagram posts and campaign visuals.",
+    description: "Instagram posts, social media and campaign visuals.",
     preview: [
-      { src: "/images/projects/drtagy-instagram/01.jpg", kind: "card" },
-      { src: "/images/projects/drtagy-instagram/02.jpg", kind: "card" },
-      { src: "/images/projects/drtagy-instagram/03.jpg", kind: "card" },
+      { src: "/images/tools/photoshop.svg", kind: "app" },
+      { src: "/images/tools/illustrator.svg", kind: "app" },
+      { src: "/images/tools/figma-app-icon.svg", kind: "app" },
     ],
   },
   {
-    slug: "social-media-design",
-    title: "Social Media Design",
-    description: "Campaign visuals and content made for the feed.",
+    slug: "free-kits",
+    title: "Free Kits",
+    description: "Free resources for designers and developers.",
+    href: "/free-kits",
+    countLabel: `${freeKits.length} free ${freeKits.length === 1 ? "kit" : "kits"}`,
     preview: [
-      { src: "/images/tools/photoshop.svg", kind: "tile" },
-      { src: "/images/tools/illustrator.svg", kind: "tile" },
-      { src: "/images/tools/figma.svg", kind: "tile" },
+      { src: "/images/kits/arabic-design-kit.jpg", kind: "card" },
+      { src: "/images/kits/bounce-code.jpg", kind: "card" },
+      { src: "/images/kits/rtl-checklist.jpg", kind: "card" },
     ],
   },
   {
@@ -97,6 +102,13 @@ export const topics: Topic[] = [
       { src: "/images/certificates/frontend-developer-react.jpg", kind: "card" },
       { src: "/images/certificates/javascript-intermediate.jpg", kind: "card" },
     ],
+  },
+  // Merged into Graphic Design; /topics/social-media-design redirects there (public/_redirects)
+  {
+    slug: "social-media-design",
+    title: "Social Media Design",
+    hidden: true,
+    description: "Campaign visuals and content made for the feed.",
   },
   {
     slug: "branding",
@@ -157,37 +169,37 @@ export const projects: Project[] = [
   {
     slug: "itqan-education",
     title: "Itqan Education",
-    topics: ["social-media-design"],
+    topics: ["graphic-design"],
     summary: "Arabic Instagram campaign for studying at Turkish universities.",
   },
   {
     slug: "tamencom",
     title: "Tamencom",
-    topics: ["social-media-design"],
+    topics: ["graphic-design"],
     summary: "Arabic social media for health insurance offers.",
   },
   {
     slug: "coffee-shop",
     title: "Coffee Shop",
-    topics: ["social-media-design"],
+    topics: ["graphic-design"],
     summary: "Instagram content for a coffee shop.",
   },
   {
     slug: "itqan-sigorta",
     title: "Itqan Sigorta",
-    topics: ["social-media-design"],
+    topics: ["graphic-design"],
     summary: "Turkish Instagram grid for an insurance agency.",
   },
   {
     slug: "tresor-global",
     title: "Tresor Global",
-    topics: ["social-media-design"],
+    topics: ["graphic-design"],
     summary: "Bilingual social media for an Istanbul real estate developer.",
   },
   {
     slug: "albayt-almomayaz",
     title: "Albayt Almomayaz",
-    topics: ["social-media-design"],
+    topics: ["graphic-design"],
     summary: "Arabic social media for a real estate company in Istanbul.",
   },
 ];
@@ -209,8 +221,8 @@ export const visibleTopics = topics.filter(
   (t) => !t.hidden && (t.href || getProjectsByTopic(t.slug).length > 0),
 );
 
-/** Topics that get a /topics/[slug] page (folders with their own href don't) */
-export const topicPages = topics.filter((t) => !t.href);
+/** Topics that get a /topics/[slug] page: not hidden, and not a folder with its own href */
+export const topicPages = topics.filter((t) => !t.href && !t.hidden);
 
 /** The project after this one in the list (wraps around to the first) */
 export const getNextProject = (slug: string) => {
